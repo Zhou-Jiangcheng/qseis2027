@@ -146,10 +146,10 @@ GROUPED 2
 
 A single trace at $r=0$ is valid when the source and receiver are at different depths. Let $d=|z_r-z_s|$ in metres in the computational model, using flattened depths when applicable. For wavenumber $k$ and difference order $p_d$ (`ndtrans`), the axial weight and Bessel limit are
 
-$$
+```math
 g(0)=\begin{cases}1 & p_d=0,\\ d^{-2p_d} & p_d>0,\ d>0,\end{cases}
 \qquad \lim_{r\to0}\frac{J_1(kr)}{r}=\frac{k}{2}.
-$$
+```
 
 With a separate receiver model, use its base depth for $z_r$. If that base lies at source depth, set `ndtrans=0` for a profile containing zero range.
 
@@ -157,7 +157,7 @@ The horizontal strain kernels include $g(0)$ once. The volumetric strain in the 
 
 ### Request stress only
 
-Keep the six basis switches and the names `ex ss ds cl fz fh`. Change the **five** switches immediately after the names from `1 1 1 1 1` to `0 0 0 1 0`. Keep the wavelet record `5 2`. The example now writes **180 stress files** plus the model file.
+Keep the six basis switches and the names `ex ss ds cl fz fh`. Change the **five** switches immediately after the names from `1 1 1 1 1` to `0 0 0 1 0`. Keep the wavelet record `5 2`. The example writes **180 text stress files** or **36 binary stress files**. Both modes also write `layered_model.dat`.
 
 | Switch | Output with wavelet type 2 | File suffixes |
 | --- | --- | --- |
@@ -200,4 +200,4 @@ Rongjiang Wang developed QSEIS at GFZ. Zhou Jiangcheng extended the 2025 impleme
 
 - Wang, R. (1999). [A simple orthonormalization method for stable and efficient computation of Green’s functions](https://doi.org/10.1785/BSSA0890030733).
 - Wang, R. & Wang, H. (2007). [A fast converging and anti-aliasing algorithm for Green’s functions in terms of spherical or cylindrical harmonics](https://doi.org/10.1111/j.1365-246X.2007.03385.x).
-- Zhou, J., Wang, R., & Zhang, Y. (2026). [DynCFS: a program for modeling dynamic coulomb failure stress changes in layered elastic media](https://doi.org/10.1093/gji/ggaf534). *Geophysical Journal International*, ggaf534.
+- Zhou, J., Wang, R., & Zhang, Y. (2026). [DynCFS: a program for modelling dynamic Coulomb failure stress changes in layered elastic media](https://doi.org/10.1093/gji/ggaf534). *Geophysical Journal International*, 244(3), ggaf534.

@@ -228,7 +228,7 @@ Let $H_\ell\in\mathbb C^{4\times2}$ and $t_\ell\in\mathbb C^2$ be the P–SV and
 
 ### Cancelling growing exponentials
 
-Take $d=+1$ from the top toward the source and $d=-1$ from the bottom toward the source. Define $I_+=(1,3)$ and $I_-=(2,4)$. Rows $I_d$ grow in the marching direction. Let $E_*$ denote the selected $E$ or $E_0$. At entry define
+Take $d=+1$ from the top toward the source and $d=-1$ from the bottom toward the source. Define $I_+=(1,3)$ and $I_-=(2,4)$. Rows $I_d$ grow in the marching direction. Let $E_{\ast}$ denote the selected $E$ or $E_0$. At entry define
 
 $$
 C=E_*(0)^{-1}H_\ell,\quad O=(C_{I_d,:})^{-1},\quad M=CO,\quad D=\operatorname{diag}(e^{-ph},e^{-qh}).\tag{16}
@@ -362,7 +362,7 @@ $$
 
 ### Which profiles share propagation
 
-For ordinary km inputs, `MULTI` takes $N_*=\max_jN_j,\ L_*=\max_jL_j$, hence $\Delta k_*=\min_j\Delta k_j$. `GROUPED` requires equal layer counts and spans within $10^{-12}$ of the first span in relative terms. Distances can differ. Angular input retains individual grids.
+For ordinary km inputs, `MULTI` takes $N_{\ast}=\max_jN_j,\ L_{\ast}=\max_jL_j$, hence $\Delta k_{\ast}=\min_j\Delta k_j$. `GROUPED` requires equal layer counts and spans within $10^{-12}$ of the first span in relative terms. Distances can differ. Angular input retains individual grids.
 
 A finer common grid still changes truncation and quadrature nodes, so equality with earlier traces is not guaranteed. Smaller Python batches choose new common grids. Internal Fortran memory splitting occurs after the common grid is chosen.
 
@@ -492,7 +492,7 @@ $$
 
 Fill $C_{N-l}=\overline{C_l}$ for $1\le l<n_f$ and set $C_{n_f}=0$. Write only $n_t$ samples. Types 0 and 1 give rates. For type 2 Fortran returns $\Delta t\sum_{u=0}^n x_u$. The ASCII time column is $t_{\rm start}+n\Delta t$. Physical time also includes each trace’s $r/v_{\rm red}$ when enabled.
 
-The solver uses double precision internally. It rounds times, waveforms and the layer table to float32 before writing nine significant digits (ES17.8E3). Read whitespace-separated columns as float32. At large offsets two adjacent times can round to the same value. In that case reconstruct the grid from the input and sample index.
+The solver uses double precision internally. Text output rounds times, waveforms and the layer table to float32 and writes nine significant digits (ES17.8E3). Read whitespace-separated columns as float32. At large offsets two adjacent times can round to the same value. In that case reconstruct the grid from the input and sample index.
 
 ## 12  Source synthesis and component order
 
@@ -570,7 +570,7 @@ Start in the standalone QSEIS2027 repository root. In a pygrnwang source distrib
 
 ### Build and launch
 
-On Linux and Windows, install GNU Fortran and GNU Make, then run `make -C SourceCode` from the repository root. The program reads the input path from standard input and writes into its working directory. Use a fresh empty directory and keep paths within 160 characters.
+Install GNU Make and gfortran. The solver reads a path of up to 160 characters from standard input. Run either example in a fresh directory.
 
 ```bash
 make -C SourceCode
@@ -580,6 +580,7 @@ mkdir run_depths && cd run_depths &&
 
 ```powershell
 # PowerShell
+make -C SourceCode
 $src = (Resolve-Path .\SourceCode).Path
 $inp = (Resolve-Path .\InputFile\qseis_multi.inp).Path
 New-Item -ItemType Directory -Path .\run_depths -ErrorAction Stop
@@ -612,7 +613,7 @@ GROUPED 2
 14.983519 44.950557
 ```
 
-The original example produces 558 waveform files and `layered_model.dat`. File `ss_z0002.szz` is at 3 km and `ss_z0005.szz` at 20 km. Indices follow input order regardless of internal solve order.
+In the default `--text` mode the example writes 558 waveform files and `layered_model.dat`. Depth indices follow input order. For example, `ss_z0002.szz` is at 3 km and `ss_z0005.szz` at 20 km. Append `--binary` to the executable for 114 headerless float32 files. Read `grn_z0002_szz.bin` as (3 distances, 6 sources, 128 samples), time fastest. Use text for mechanism synthesis and replay.
 
 ## 14  Fortran records and output files
 
@@ -792,3 +793,5 @@ After synthesis, displacement, velocity and acceleration use m, m/s and m/s². V
 ### Method and version scope
 
 For the underlying stabilization see Wang, R. (1999). A simple orthonormalization method for stable and efficient computation of Green’s functions. Bulletin of the Seismological Society of America, 89(3), 733–741. DOI 10.1785/BSSA0890030733.
+
+Zhou, J., Wang, R., & Zhang, Y. (2026). [DynCFS: a program for modelling dynamic Coulomb failure stress changes in layered elastic media](https://doi.org/10.1093/gji/ggaf534). *Geophysical Journal International*, 244(3), ggaf534.

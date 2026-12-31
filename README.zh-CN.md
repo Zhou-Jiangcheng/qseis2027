@@ -146,18 +146,18 @@ GROUPED 2
 
 震源和接收点深度不同时，可以只计算一道 $r=0$ 的记录。取计算模型中的深度差 $d=|z_r-z_s|$，单位为米。启用地球展平时用展平后的深度。设波数为 $k$，波数差分阶数为 $p_d$（`ndtrans`），则轴上几何因子和贝塞尔函数极限为
 
-$$
+```math
 g(0)=\begin{cases}1 & p_d=0,\\ d^{-2p_d} & p_d>0,\ d>0,\end{cases}
 \qquad \lim_{r\to0}\frac{J_1(kr)}{r}=\frac{k}{2}.
-$$
+```
 
-若使用独立接收端模型，$z_r$ 取该模型底界的深度。若底界与震源等深，包含零震中距的剖面应设 `ndtrans=0`。
+使用独立接收端模型时，将 $z_r$ 设为该模型底界的深度。若底界与震源等深，包含零震中距的剖面应设 `ndtrans=0`。
 
-水平应变核只乘一次 $g(0)$。法向应力中的体积应变项已包含该因子。各角向阶数的公式见[手册第 18 节式（47）](Manual/QSEIS2027-zh.md)。检验连续性时，可在同一次计算中加入一个很小的正震中距，并保持差分阶数不变。检验积分精度时，另需加密波数网格，并与直接积分（$p_d=0$）对比。
+水平应变核只乘一次 $g(0)$。法向应力中的体积应变项已包含该因子。各角向阶数的公式见[手册第 18 节式（47）](Manual/QSEIS2027-zh.md)。检验连续性时，可在同一次计算中加入一个很小的正震中距，并保持差分阶数不变。检验积分精度时，另需加密波数网格，并与 $p_d=0$ 时的直接积分结果对比。
 
 ### 只输出应力
 
-保留六个基源开关和名称 `ex ss ds cl fz fh`，将名称之后的**五个物理量开关**从 `1 1 1 1 1` 改为 `0 0 0 1 0`，保留子波记录 `5 2`。本例将输出 **180 个应力文件**和一个模型文件。
+保留六个基源开关和名称 `ex ss ds cl fz fh`，将名称之后的**五个物理量开关**从 `1 1 1 1 1` 改为 `0 0 0 1 0`，保留子波记录 `5 2`。本例在文本模式下输出 **180 个应力文件**，在二进制模式下输出 **36 个应力文件**。两种模式都写出 `layered_model.dat`。
 
 | 开关位置 | 子波类型 2 对应的物理量 | 文件后缀 |
 | --- | --- | --- |
@@ -200,4 +200,4 @@ QSEIS 由 GFZ 的 Rongjiang Wang 开发。北京大学的 Zhou Jiangcheng 扩展
 
 - Wang, R. (1999). [A simple orthonormalization method for stable and efficient computation of Green’s functions](https://doi.org/10.1785/BSSA0890030733).
 - Wang, R. & Wang, H. (2007). [A fast converging and anti-aliasing algorithm for Green’s functions in terms of spherical or cylindrical harmonics](https://doi.org/10.1111/j.1365-246X.2007.03385.x).
-- Zhou, J., Wang, R., & Zhang, Y. (2026). [DynCFS: a program for modeling dynamic coulomb failure stress changes in layered elastic media](https://doi.org/10.1093/gji/ggaf534). *Geophysical Journal International*, ggaf534.
+- Zhou, J., Wang, R., & Zhang, Y. (2026). [DynCFS: a program for modelling dynamic Coulomb failure stress changes in layered elastic media](https://doi.org/10.1093/gji/ggaf534). *Geophysical Journal International*, 244(3), ggaf534.

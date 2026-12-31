@@ -424,7 +424,7 @@ Let $s=i\Omega$ and $K_l$ be the integrated spectrum after flattening correction
 \begin{aligned}C_l&=K_l e^{s_l t_{0,ji}}H(s_l)W(f_l),\qquad 0\le l<n_f,\\ x_n&=\Delta f\,e^{-2\pi f_i n\Delta t}\operatorname{Re}\sum_{l=0}^{N-1}C_l e^{i2\pi ln/N}.\end{aligned}\tag{40}
 \end{equation*}
 Fill $C_{N-l}=\overline{C_l}$ for $1\le l<n_f$ and set $C_{n_f}=0$. Write only $n_t$ samples. Types 0 and 1 give rates. For type 2 Fortran returns $\Delta t\sum_{u=0}^n x_u$. The ASCII time column is $t_{\rm start}+n\Delta t$. Physical time also includes each trace’s $r/v_{\rm red}$ when enabled.\par
-The solver uses double precision internally. It rounds times, waveforms and the layer table to float32 before writing nine significant digits (ES17.8E3). Read whitespace-separated columns as float32. At large offsets two adjacent times can round to the same value. In that case reconstruct the grid from the input and sample index.\par
+The solver uses double precision internally. Text output rounds times, waveforms and the layer table to float32 and writes nine significant digits (ES17.8E3). Read whitespace-separated columns as float32. At large offsets two adjacent times can round to the same value. In that case reconstruct the grid from the input and sample index.\par
 \sect{12}{Source synthesis and component order}\label{pg12}
 \normalbody\fontsize{10.7}{15.4}\selectfont
 Subscripts $N,E,D$ denote north, east and down. Fortran mode 1 accepts \inlinecode{NN EE DD NE ED ND}. A Python six-entry \inlinecode{focal\_\allowbreak{}mechanism} uses \inlinecode{NN NE ND EE ED DD}. Both use N·m. Copying six entries without reordering them changes the source.\par
@@ -470,7 +470,7 @@ For vertical normal stress, (7) defines $Z$ and (23) restores state row 2. Equat
 \normalbody\fontsize{10.7}{15.4}\selectfont
 Start in the standalone QSEIS2027 repository root. In a pygrnwang source distribution both the sources and example are in \inlinecode{fortran\_\allowbreak{}src\_\allowbreak{}codes/qseis2027\_\allowbreak{}src}. Substitute this directory for both \inlinecode{SourceCode} and \inlinecode{InputFile}. No Python runtime is needed.\par
 \subt{Build and launch}
-On Linux and Windows, install GNU Fortran and GNU Make, then run \inlinecode{make -C SourceCode} from the repository root. The program reads the input path from standard input and writes into its working directory. Use a fresh empty directory and keep paths within 160 characters.\par
+Install GNU Make and gfortran. The solver reads a path of up to 160 characters from standard input. Run either example in a fresh directory.\par
 \begin{Verbatim}[fontsize=\footnotesize,baselinestretch=0.99,frame=leftline,framesep=5pt,rulecolor=\color{teal},xleftmargin=7pt,breaklines=true]
 make -C SourceCode
 mkdir run_depths && cd run_depths &&
@@ -478,6 +478,7 @@ mkdir run_depths && cd run_depths &&
 \end{Verbatim}
 \begin{Verbatim}[fontsize=\footnotesize,baselinestretch=0.99,frame=leftline,framesep=5pt,rulecolor=\color{teal},xleftmargin=7pt,breaklines=true]
 # PowerShell
+make -C SourceCode
 $src = (Resolve-Path .\SourceCode).Path
 $inp = (Resolve-Path .\InputFile\qseis_multi.inp).Path
 New-Item -ItemType Directory -Path .\run_depths -ErrorAction Stop
@@ -503,7 +504,7 @@ GROUPED 2
 15.000000 45.000000
 14.983519 44.950557
 \end{Verbatim}
-The original example produces 558 waveform files and \inlinecode{layered\_\allowbreak{}model.dat}. File \inlinecode{ss\_\allowbreak{}z0002.szz} is at 3 km and \inlinecode{ss\_\allowbreak{}z0005.szz} at 20 km. Indices follow input order regardless of internal solve order.\par
+In the default \inlinecode{--text} mode the example writes 558 waveform files and \inlinecode{layered\_\allowbreak{}model.dat}. Depth indices follow input order. For example, \inlinecode{ss\_\allowbreak{}z0002.szz} is at 3 km and \inlinecode{ss\_\allowbreak{}z0005.szz} at 20 km. Append \inlinecode{--binary} to the executable for 114 headerless float32 files. Read \inlinecode{grn\_\allowbreak{}z0002\_\allowbreak{}szz.bin} as (3 distances, 6 sources, 128 samples), time fastest. Use text for mechanism synthesis and replay.\par
 \sect{14}{Fortran records and output files}\label{pg14}
 \normalbody\fontsize{11.3}{16.8}\selectfont
 Supply the following records after receiver distances. Copy \inlinecode{qseis\_\allowbreak{}multi.inp} and edit its values. Keep the placeholder records for empty zero and pole lists. The \inlinecode{getdata} routine skips comment lines starting with a hash. Keep comments out of lists read directly as numbers.\par
@@ -629,4 +630,5 @@ After synthesis, displacement, velocity and acceleration use m, m/s and m/s$^2$.
 {\bfseries Integration and synthesis.} \inlinecode{qswvint.f}, \inlinecode{qsbsj.f} and \inlinecode{taper.f} integrate in space. \inlinecode{qsmultis.f} combines sources. \inlinecode{qswavelet.f} and \inlinecode{qsfftinv.f} recover time series. \inlinecode{create\_\allowbreak{}qseis2027\_\allowbreak{}bulk.py} and \inlinecode{create\_\allowbreak{}qseis2027.py} build libraries. \inlinecode{read\_\allowbreak{}qseis2027.py}, \inlinecode{\_\allowbreak{}qseis.py} and \inlinecode{geo.py} implement reading, timing and rotations.\par
 \subt{Method and version scope}
 For the underlying stabilization see Wang, R. (1999). A simple orthonormalization method for stable and efficient computation of Green’s functions. Bulletin of the Seismological Society of America, 89(3), 733–741. DOI 10.1785/BSSA0890030733.\par
+Zhou, J., Wang, R., \& Zhang, Y. (2026). DynCFS: a program for modelling dynamic Coulomb failure stress changes in layered elastic media. \emph{Geophysical Journal International}, 244(3), ggaf534. \href{https://doi.org/10.1093/gji/ggaf534}{DOI 10.1093/gji/ggaf534}.\par
 \end{document}

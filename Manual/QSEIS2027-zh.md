@@ -10,7 +10,7 @@ $$
 G_{ab}(r_{ji},z_j,t)=\mathcal F^{-1}\!\left[W(f)\int_0^\infty \mathcal H_{a,j}(k,r_{ji})\,Y_b(z_j;k,f)\,k\,dk\right].\tag{1}
 $$
 
-$Y_b$ 是六维谱状态，$\mathcal H$ 包含贝塞尔函数、空间平滑及从状态到物理量的变换，$W$ 为源谱。时间归算、仪器响应及数值修正在后文展开。共享部分是边界基底的推进和源面匹配。接收深度、距离、材料、积分以及逆变换仍进入各自的结果。
+$Y_b$ 是六维谱状态， $\mathcal H$ 包含贝塞尔函数、空间平滑及从状态到物理量的变换， $W$ 为源谱。时间归算、仪器响应及数值修正在后文展开。共享部分是边界基底的推进和源面匹配。接收深度、距离、材料、积分以及逆变换仍进入各自的结果。
 
 ### 怎样选模式
 
@@ -28,7 +28,7 @@ $Y_b$ 是六维谱状态，$\mathcal H$ 包含贝塞尔函数、空间平滑及�
 
 ## 1A  从动量守恒到弹性波方程
 
-在无初始扰动的参考构形上考虑小位移 $u_i(x,t)$。取任意材料体 $V$，外法向为 $n_j$，体力密度为 $b_i$，单位为 N/m³。牵引按拉伸为正，$t_i=\sigma_{ij}n_j$。重复空间下标求和，时间上两点表示二阶导数。
+在无初始扰动的参考构形上考虑小位移 $u_i(x,t)$。取任意材料体 $V$，外法向为 $n_j$，体力密度为 $b_i$，单位为 N/m³。牵引按拉伸为正， $t_i=\sigma_{ij}n_j$。重复空间下标求和，时间上两点表示二阶导数。
 
 $$
 \int_V\rho\ddot u_i\,dV=\int_{\partial V}\sigma_{ij}n_j\,dA+\int_V b_i\,dV.\tag{1a}
@@ -90,7 +90,7 @@ $$
 
 ## 2  模型、展平与接收节点
 
-采用北、东、下右手坐标系。深度向下为正，方位角从北顺时针量取。$r$ 沿震中到接收点的射线向外，$\theta$ 为方位角增大方向。输入深度、速度和密度分别用 km、km/s 和 g/cm³，Fortran 内部转为 m、m/s 和 kg/m³。公式中角度用弧度。
+采用北、东、下右手坐标系。深度向下为正，方位角从北顺时针量取。 $r$ 沿震中到接收点的射线向外， $\theta$ 为方位角增大方向。输入深度、速度和密度分别用 km、km/s 和 g/cm³，Fortran 内部转为 m、m/s 和 kg/m³。公式中角度用弧度。
 
 ### 地球展平
 
@@ -102,7 +102,7 @@ $$
 
 地表弧长 $D=R\Delta$ 在接收半径处对应 $r_j=b_j\Delta$。Python 开启展平时将每个距离组的两端乘以 $b_j/R$，以六位小数写入 km。Fortran 直接使用传入的 km 值。若输入单位为度，Fortran 自行乘 $b_j\pi/180$。不要重复缩放。关闭展平时，Python 使用原距离。
 
-展平后，源项使用恢复到物理半径的源层参数。积分后的频谱还乘以下因子，$b_s,b_j$ 分别为震源和接收半径。注意程序此处使用 $\delta=r_j/R$。
+展平后，源项使用恢复到物理半径的源层参数。积分后的频谱还乘以下因子， $b_s,b_j$ 分别为震源和接收半径。注意程序此处使用 $\delta=r_j/R$。
 
 $$
 C_j=\sqrt{(R/b_j)^{3-n_\rho}(R/b_s)^{5-n_\rho}\,\delta/\sin\delta},\qquad \lim_{\delta\to0}\delta/\sin\delta=1.\tag{3}
@@ -120,7 +120,7 @@ $f_N$ 为奈奎斯特频率。恒速项取 1，流体上端不按 S 波变化细
 
 ## 3  从波动方程到六维状态
 
-采用逆变换 $u(t)=\int\hat u(f)e^{i2\pi ft}\,df$。设输出时窗长 $T$、抑制因子 $0<\eta<1$，则 $f_i=\ln\eta/(2\pi T)<0$，$\Omega=2\pi(f+i f_i)$。`qsqmodel.f` 采用常数品质因子，$Q\le0$ 时对应括号取 1。流体的 S 波因子也取 1。
+采用逆变换 $u(t)=\int\hat u(f)e^{i2\pi ft}\,df$。设输出时窗长 $T$、抑制因子 $0<\eta<1$，则 $f_i=\ln\eta/(2\pi T)<0$， $\Omega=2\pi(f+i f_i)$。`qsqmodel.f` 采用常数品质因子， $Q\le0$ 时对应括号取 1。流体的 S 波因子也取 1。
 
 $$
 \tilde v_P=v_P(1+i/2Q_P),\quad \tilde v_S=v_S(1+i/2Q_S),\quad \xi=\rho\tilde v_P^2,\quad \mu=\rho\tilde v_S^2,\quad \lambda=\xi-2\mu.\tag{5}
@@ -134,7 +134,7 @@ $$
 
 ### 水平谱分解
 
-对水平波数 $k>0$，取单位方向 $L$ 和正交方向 $T_h=e_z\times L$。提出平面波因子 $\exp(ikL\cdot x_h)$，写 $u_z=U,\ u_L=iV,\ u_{T_h}=iW$。撇号表示深度导数。$\partial_L=ik$ 给出如下谱系数，转换到圆柱谐波时再处理角相位。
+对水平波数 $k>0$，取单位方向 $L$ 和正交方向 $T_h=e_z\times L$。提出平面波因子 $\exp(ikL\cdot x_h)$，写 $u_z=U,\ u_L=iV,\ u_{T_h}=iW$。撇号表示深度导数。 $\partial_L=ik$ 给出如下谱系数，转换到圆柱谐波时再处理角相位。
 
 $$
 \begin{aligned}\nabla\!\cdot u&=U'-kV,& Z&=\sigma_{zz}=\xi U'-\lambda kV,\\ X&=\sigma_{zL}/i=\mu(V'+kU),& S&=\sigma_{zT_h}/i=\mu W'.\end{aligned}\tag{7}
@@ -184,13 +184,13 @@ $$
 
 ## 4  模态基与近静态稳定化
 
-将 $e^{s\zeta}$ 代入上一节状态方程，$\zeta$ 为层内局部深度。P–SV 的特征多项式为 $(s^2-p^2)(s^2-q^2)$，SH 为 $s^2-q^2$。按 `qswaveno.f` 取复平方根的主值，使实部非负。
+将 $e^{s\zeta}$ 代入上一节状态方程， $\zeta$ 为层内局部深度。P–SV 的特征多项式为 $(s^2-p^2)(s^2-q^2)$，SH 为 $s^2-q^2$。按 `qswaveno.f` 取复平方根的主值，使实部非负。
 
 $$
 p=\sqrt{k^2-a/\xi},\qquad q=\sqrt{k^2-a/\mu},\qquad A=2\mu k^2-a,\qquad B=2\mu k.\tag{10}
 $$
 
-由位移和牵引关系代回，得到两组列向量。$\sigma=+1$ 的支向上衰减或辐射，$-1$ 的支向下衰减或辐射。
+由位移和牵引关系代回，得到两组列向量。 $\sigma=+1$ 的支向上衰减或辐射， $-1$ 的支向下衰减或辐射。
 
 $$
 P_\sigma=(\sigma p,A,k,\sigma Bp)^{\mathsf T},\qquad D_\sigma=(k,\sigma Bq,\sigma q,A)^{\mathsf T}.\tag{11}
@@ -208,7 +208,7 @@ $$
 
 ### 两个根接近时
 
-当 $a\to0$，$p,q\to k$，同号的列趋于线性相关。令 $\chi=(p-q)\zeta$，$H_0=\xi k^2/a$。`qsmatrix0.f` 保留前两列并取下面两个差商，仍分别乘 $e^{q\zeta},e^{-q\zeta}$。这样得到同一解空间的基 $E_0(\zeta)$。
+当 $a\to0$， $p,q\to k$，同号的列趋于线性相关。令 $\chi=(p-q)\zeta$， $H_0=\xi k^2/a$。`qsmatrix0.f` 保留前两列并取下面两个差商，仍分别乘 $e^{q\zeta},e^{-q\zeta}$。这样得到同一解空间的基 $E_0(\zeta)$。
 
 $$
 D_+^0=H_0(D_+-P_+ e^\chi),\qquad D_-^0=H_0(D_-+P_- e^{-\chi}).\tag{14}
@@ -220,15 +220,15 @@ $$
 \begin{aligned}H_0(k-p)&=\frac{k^2}{k+p},\quad H_0(k-q)=\frac{\xi k^2}{\mu(k+q)},\\ H_0(1-e^{\pm\chi})&=\mp\frac{(\lambda+\mu)k^2\zeta}{\mu(p+q)}\sum_{n=0}^{\infty}\frac{(\pm\chi)^n}{(n+1)!}.\end{aligned}\tag{15}
 $$
 
-自由表面模式 0、两支 SV 均保留且 $|p-q|\le0.1k$、$|p-q|h\le0.1$ 时才用此基，$h$ 是层厚。级数末项阈值为 $10^{-12}$。程序在入口求解 $E_0(0)c=y_P$，在出口使用 $E_0(\pm h)$。即使 $f=0$，虚频移仍然存在。
+自由表面模式 0、两支 SV 均保留且 $|p-q|\le0.1k$、 $|p-q|h\le0.1$ 时才用此基， $h$ 是层厚。级数末项阈值为 $10^{-12}$。程序在入口求解 $E_0(0)c=y_P$，在出口使用 $E_0(\pm h)$。即使 $f=0$，虚频移仍然存在。
 
 ## 5  边界条件与稳定推进
 
-记第 $\ell$ 个节点的 P–SV 基底为 $H_\ell\in\mathbb C^{4\times2}$，SH 基底为 $t_\ell\in\mathbb C^2$。默认空气密度为零。自由表面满足 $Z=X=S=0$，故可选 $H_1=[e_1,e_3]$、$t_1=(1,0)^{\mathsf T}$。底部只保留向下辐射解，$H_L=[P_-,D_-]$、$t_L=(1,-\mu q)^{\mathsf T}$。去除自由表面时，顶部用 $[P_+,D_+]$ 和 $(1,\mu q)^{\mathsf T}$。
+记第 $\ell$ 个节点的 P–SV 基底为 $H_\ell\in\mathbb C^{4\times2}$，SH 基底为 $t_\ell\in\mathbb C^2$。默认空气密度为零。自由表面满足 $Z=X=S=0$，故可选 $H_1=[e_1,e_3]$、 $t_1=(1,0)^{\mathsf T}$。底部只保留向下辐射解， $H_L=[P_-,D_-]$、 $t_L=(1,-\mu q)^{\mathsf T}$。去除自由表面时，顶部用 $[P_+,D_+]$ 和 $(1,\mu q)^{\mathsf T}$。
 
 ### 归一化消去增长因子
 
-$d=+1$ 从上往下走向源，$d=-1$ 从下往上走向源。令 $I_+=(1,3)$、$I_-=(2,4)$，$I_d$ 指沿推进方向会增长的行。令 $E_*$ 表示本层选用的 $E$ 或 $E_0$。入口处定义
+$d=+1$ 从上往下走向源， $d=-1$ 从下往上走向源。令 $I_+=(1,3)$、 $I_-=(2,4)$， $I_d$ 指沿推进方向会增长的行。令 $E_{\ast}$ 表示本层选用的 $E$ 或 $E_0$。入口处定义
 
 $$
 C=E_*(0)^{-1}H_\ell,\quad O=(C_{I_d,:})^{-1},\quad M=CO,\quad D=\operatorname{diag}(e^{-ph},e^{-qh}).\tag{16}
@@ -254,7 +254,7 @@ $$
 
 ## 6  点源跳量与六个基本源
 
-在北东下坐标中，体力密度写为 $f_i=F_i\delta_3-M_{ij}\partial_j\delta_3$。用 $[g]=g(z_s^-)-g(z_s^+)$ 表示上侧减下侧。源面参数 $\xi_s=\rho_s v_{P,s}^2$、$\mu_s=\rho_s v_{S,s}^2$ 和 $\lambda_s=\xi_s-2\mu_s$ 按 `qssource.f` 使用实数。
+在北东下坐标中，体力密度写为 $f_i=F_i\delta_3-M_{ij}\partial_j\delta_3$。用 $[g]=g(z_s^-)-g(z_s^+)$ 表示上侧减下侧。源面参数 $\xi_s=\rho_s v_{P,s}^2$、 $\mu_s=\rho_s v_{S,s}^2$ 和 $\lambda_s=\xi_s-2\mu_s$ 按 `qssource.f` 使用实数。
 
 ### 从分布项求跳量
 
@@ -264,11 +264,11 @@ $$
 \begin{aligned}{}[U]&=-M_{zz}/\xi_s,&[Z]&=F_z,\\{}[V]&=iM_{Lz}/\mu_s,&[X]&=-iF_L-k(M_{LL}-\lambda_s M_{zz}/\xi_s),\\{}[W]&=iM_{T_hz}/\mu_s,&[S]&=-iF_{T_h}-k M_{T_h L}.\end{aligned}\tag{19}
 $$
 
-上式为第 3 节的平面波基。方位积分将第 $m$ 阶谐波乘以 $i^m J_m(kr)$，圆柱 SH 基使用 $\nabla_h(\cdot)\times e_z/k$，故最后两行还需反号。二维逆变换给出公因子 $1/(2\pi)$。例如 $M_{NE}=1$ 使 $M_{LL}=\sin2\theta_k$、$M_{T_hL}=\cos2\theta_k$，乘 $i^2$ 后得到第 4、6 行的 $k,-k$。
+上式为第 3 节的平面波基。方位积分将第 $m$ 阶谐波乘以 $i^m J_m(kr)$，圆柱 SH 基使用 $\nabla_h(\cdot)\times e_z/k$，故最后两行还需反号。二维逆变换给出公因子 $1/(2\pi)$。例如 $M_{NE}=1$ 使 $M_{LL}=\sin2\theta_k$、 $M_{T_hL}=\cos2\theta_k$，乘 $i^2$ 后得到第 4、6 行的 $k,-k$。
 
 ### 源矩阵
 
-列顺序为 `ex ss ds cl fz fh`。它们对应单位各向同性矩、$M_{NE}=1$、$M_{ND}=1$、对角阵 $(-1/2,-1/2,1)$、向下力和向北力。设 $b=\mu_s/\xi_s$，对称非对角项同时取值。
+列顺序为 `ex ss ds cl fz fh`。它们对应单位各向同性矩、 $M_{NE}=1$、 $M_{ND}=1$、对角阵 $(-1/2,-1/2,1)$、向下力和向北力。设 $b=\mu_s/\xi_s$，对称非对角项同时取值。
 
 $$
 2\pi F(k)=\begin{bmatrix}-1/\xi_s&0&0&-1/\xi_s&0&0\\0&0&0&0&1&0\\0&0&-1/\mu_s&0&0&0\\-2kb&k&0&k(3-4b)/2&0&1\\0&0&-1/\mu_s&0&0&0\\0&-k&0&0&0&1\end{bmatrix}.\tag{20}
@@ -290,7 +290,7 @@ $$
 \delta_s'\!:\ C_{iz}=M_{iz},\qquad \delta_s\!:\ [\sigma_{iz}^{\rm reg}]=F_i-ikM_{iL}+ik C_{iL}.\tag{20b}
 $$
 
-所以 $J_z=-M_{zz}/\xi_s$，$J_h=-M_{hz}/\mu_s$。代入 $C_{zL}=M_{Lz}$、$C_{LL}=\lambda_sM_{zz}/\xi_s$ 和 $C_{T_hL}=0$，再把水平分量除以 $i$，逐行得到式 (19)。
+所以 $J_z=-M_{zz}/\xi_s$， $J_h=-M_{hz}/\mu_s$。代入 $C_{zL}=M_{Lz}$、 $C_{LL}=\lambda_sM_{zz}/\xi_s$ 和 $C_{T_hL}=0$，再把水平分量除以 $i$，逐行得到式 (19)。
 
 ### 从平面波到圆柱谐波
 
@@ -300,7 +300,7 @@ $$
 \begin{aligned}e^{ix\cos\beta}&=\sum_{\ell=-\infty}^{\infty} i^\ell J_\ell(x)e^{i\ell\beta},\\ \frac1{2\pi}\int_0^{2\pi} H_m(\varphi)e^{ikr\cos(\varphi-\theta)}\,d\varphi&=i^mJ_m(kr)H_m(\theta).\end{aligned}\tag{20c}
 $$
 
-以 $M_{ND}=1$ 为例，$(M_{Lz},M_{T_hz})=(\cos\varphi,-\sin\varphi)$。对式 (19) 的第 3、5 行乘 $i^1$，再对 SH 行变号以符合第 10 节基底。两行系数均为 $-1/\mu_s$。最后由式 (1h) 留下 $1/(2\pi)$，得到式 (20) 的第三列。
+以 $M_{ND}=1$ 为例， $(M_{Lz},M_{T_hz})=(\cos\varphi,-\sin\varphi)$。对式 (19) 的第 3、5 行乘 $i^1$，再对 SH 行变号以符合第 10 节基底。两行系数均为 $-1/\mu_s$。最后由式 (1h) 留下 $1/(2\pi)$，得到式 (20) 的第三列。
 
 ## 7  一次源面匹配与反向恢复
 
@@ -314,7 +314,7 @@ $$
 
 ### 为什么可以逆序累乘
 
-记物理层传播为 $\mathcal P_\ell$。由 $H_{\ell+d}=\mathcal P_\ell H_\ell T_\ell$，如果下一节点的系数为 $x_{\ell+d}$，当前节点所需的系数就是 $T_\ell x_{\ell+d}$。所以无需反演物理传播矩阵。从源向两侧分别递推，$d$ 仍指向源。
+记物理层传播为 $\mathcal P_\ell$。由 $H_{\ell+d}=\mathcal P_\ell H_\ell T_\ell$，如果下一节点的系数为 $x_{\ell+d}$，当前节点所需的系数就是 $T_\ell x_{\ell+d}$。所以无需反演物理传播矩阵。从源向两侧分别递推， $d$ 仍指向源。
 
 $$
 \Pi_s=I_2,\quad \gamma_s=1,\qquad \Pi_\ell=T_\ell\Pi_{\ell+d},\quad \gamma_\ell=g_\ell\gamma_{\ell+d}.\tag{22}
@@ -362,13 +362,13 @@ $$
 
 ### 模式决定共享范围
 
-普通 km 输入下，`MULTI` 取 $N_*=\max_jN_j,\ L_*=\max_j L_j$，故 $\Delta k_*=\min_j\Delta k_j$。`GROUPED` 要求层数相等且长度差不超过首个长度的 $10^{-12}$ 倍。距离数组可以不同。角度输入保留各自网格。
+普通 km 输入下，`MULTI` 取 $N_{\ast}=\max_jN_j,\ L_{\ast}=\max_j L_j$，故 $\Delta k_{\ast}=\min_j\Delta k_j$。`GROUPED` 要求层数相等且长度差不超过首个长度的 $10^{-12}$ 倍。距离数组可以不同。角度输入保留各自网格。
 
 即使公共网格更细，截断与积分节点也已改变，不能保证新旧结果逐值相等。Python 缩小批次会重新选择公共网格。Fortran 的频谱内存分批发生在公共网格确定之后。
 
 ## 9  积分上限、平滑与差分
 
-令 $h_j=|z_j-z_s|$，$d_{ji}^2=h_j^2+r_{ji}^2$。对每个距离、深度和频率，震源半径系数 $a_0$ 决定高斯空间滤波。$v_{P,s}$ 取计算模型的源层值，$\Delta f$ 见第 11 节。
+令 $h_j=|z_j-z_s|$， $d_{ji}^2=h_j^2+r_{ji}^2$。对每个距离、深度和频率，震源半径系数 $a_0$ 决定高斯空间滤波。 $v_{P,s}$ 取计算模型的源层值， $\Delta f$ 见第 11 节。
 
 $$
 a_d=a_0\min\{d_{ji},v_{P,s}/(f+\Delta f)\},\qquad G(k)=\exp[-(ka_d)^2/2].\tag{28}
@@ -388,9 +388,9 @@ $$
 \begin{aligned}\mathbf c(f)&=\mathbf c_0+(\mathbf c_N-\mathbf c_0)\sqrt{f^2+(\pi f_i)^2}/f_N,\\ \mathbf c_b&=(0,0,0.8K_b,K_b),\qquad b\in\{0,N\}.\end{aligned}\tag{30}
 $$
 
-显式四角慢度窗用 $\mathbf c_0=0,\ \mathbf c_N=2\pi f_N\mathbf p$，将 s/km 换成 s/m，并跳过直流项。在 $[c_2,c_3]$ 内权重为 1，在两侧过渡带用 $\cos(\pi x/2)$，$x$ 从平顶边缘到外缘由 0 增至 1，窗外权重为 0。
+显式四角慢度窗用 $\mathbf c_0=0,\ \mathbf c_N=2\pi f_N\mathbf p$，将 s/km 换成 s/m，并跳过直流项。在 $[c_2,c_3]$ 内权重为 1，在两侧过渡带用 $\cos(\pi x/2)$， $x$ 从平顶边缘到外缘由 0 增至 1，窗外权重为 0。
 
-令 $p_d$ 为差分阶数。设 $N_k=2+\lfloor c_{N,4}^{\max}/\Delta k\rfloor+p_d$，上标表示全批最大值。对每个深度，$c_{N,4}$ 为该深度的高频外角点。
+令 $p_d$ 为差分阶数。设 $N_k=2+\lfloor c_{N,4}^{\max}/\Delta k\rfloor+p_d$，上标表示全批最大值。对每个深度， $c_{N,4}$ 为该深度的高频外角点。
 
 $$
 \begin{aligned}u&=\min(2+\lfloor c_4(f)/\Delta k\rfloor,N_k-p_d,2+\lfloor c_{N,4}/\Delta k\rfloor),\\l&=\min(1+\lfloor c_1(f)/\Delta k\rfloor,u)+p_d,\qquad l\le n\le u.\end{aligned}\tag{31}
@@ -398,17 +398,17 @@ $$
 
 ### 差分变换的来源
 
-由贝塞尔方程，$\mathcal D_\nu J_\nu(kr)=d_{ji}^2J_\nu(kr)$。该算子在权重 $k\,dk$ 下分部积分后自伴，端点项可忽略时得到
+由贝塞尔方程， $\mathcal D_\nu J_\nu(kr)=d_{ji}^2J_\nu(kr)$。该算子在权重 $k\,dk$ 下分部积分后自伴，端点项可忽略时得到
 
 $$
 \begin{aligned}\mathcal D_\nu&=h_j^2+\nu^2/k^2-k^{-1}\partial_k-\partial_k^2,\\ \int aJ_\nu k\,dk&=d_{ji}^{-2p_d}\int(\mathcal D_\nu^{p_d}a)J_\nu k\,dk.\end{aligned}\tag{32}
 $$
 
-程序对已平滑的谱用中心差分代替两项导数，每次各耗一侧一个网格点，最后再加窗。$p_d=$ `ndtrans`，默认 0。有限区间和差分会引入误差，须用不同采样率复核。
+程序对已平滑的谱用中心差分代替两项导数，每次各耗一侧一个网格点，最后再加窗。 $p_d=$ `ndtrans`，默认 0。有限区间和差分会引入误差，须用不同采样率复核。
 
 ## 10  从谱状态恢复 19 个分量
 
-角符号 $c=1$ 时令 $(F,G)=(\cos m\theta,\sin m\theta)$，$c=-1$ 时交换。于是 $\partial_\theta F=-cmG$、$\partial_\theta G=cmF$。将水平场分解为 $V\nabla_h(J_m F)/k+W\nabla_h(J_m G)\times e_z/k$。用下列恒等式将径向导数和角向导数化为相邻阶。
+角符号 $c=1$ 时令 $(F,G)=(\cos m\theta,\sin m\theta)$， $c=-1$ 时交换。于是 $\partial_\theta F=-cmG$、 $\partial_\theta G=cmF$。将水平场分解为 $V\nabla_h(J_m F)/k+W\nabla_h(J_m G)\times e_z/k$。用下列恒等式将径向导数和角向导数化为相邻阶。
 
 $$
 2J_m'(x)=J_{m-1}(x)-J_{m+1}(x),\qquad 2mJ_m(x)/x=J_{m-1}(x)+J_{m+1}(x).\tag{33}
@@ -420,13 +420,13 @@ $$
 \begin{aligned}a_{1:5}&=(U,(V+cW)/2,(V-cW)/2,(Z-2\mu_r kV)/\xi_r,Z),\\a_{6:9}&=((X+cS)/2,(X-cS)/2,kV,kW),\\ \nu&=(m,m-1,m+1,m,m,m-1,m+1,m,m).\end{aligned}\tag{34}
 $$
 
-记第 9 节的高斯为 $G_k$、余弦窗为 $w_k$。下式均为单个波数的贡献，最后对 $k$ 求和。取 $x=kr$，$d^2=h_j^2+r^2$。
+记第 9 节的高斯为 $G_k$、余弦窗为 $w_k$。下式均为单个波数的贡献，最后对 $k$ 求和。取 $x=kr$， $d^2=h_j^2+r^2$。
 
 $$
 \begin{aligned}y_l&=k\Delta k\,w_k\,\mathcal D_{\nu_l}^{p_d}(a_l G_k),\qquad B_l=y_l J_{\nu_l}(x)/d^{2p_d},\\ (B_{10},B_{11})&=y_1(J_{m-1},J_{m+1})/d^{2p_d}.\end{aligned}\tag{35}
 $$
 
-由应变定义 $\varepsilon_{\theta\theta}=(u_r+\partial_\theta u_\theta)/r$、$\varepsilon_{r\theta}=\omega_z+(\partial_\theta u_r-u_\theta)/r$ 及 $\boldsymbol\omega=\nabla\times u/2$，对 $r>0$ 得到
+由应变定义 $\varepsilon_{\theta\theta}=(u_r+\partial_\theta u_\theta)/r$、 $\varepsilon_{r\theta}=\omega_z+(\partial_\theta u_r-u_\theta)/r$ 及 $\boldsymbol\omega=\nabla\times u/2$，对 $r>0$ 得到
 
 $$
 \begin{aligned}A_r&=[(m-1)B_2+(m+1)B_3]/r,\\ C_r&=c[(m-1)B_2-(m+1)B_3]/r,\\ (u_z,u_r,u_\theta,\Theta)&=(B_1,B_2-B_3,-c(B_2+B_3),B_4),\\ (\sigma_{zz},\sigma_{zr},\sigma_{z\theta})&=(B_5,B_6-B_7,-c(B_6+B_7)),\\ (\varepsilon_{zz},\varepsilon_{zr},\varepsilon_{z\theta})&=(B_5-\lambda_r B_4,\sigma_{zr},\sigma_{z\theta})/(2\mu_r),\\ (\varepsilon_{\theta\theta},\varepsilon_{rr},\varepsilon_{r\theta})&=(-A_r,-B_8+A_r,B_9/2-C_r),\\ \sigma_{ab}&=\lambda_r\Theta\delta_{ab}+2\mu_r\varepsilon_{ab},\qquad a,b\in\{r,\theta\},\\ \omega_z&=B_9/2,\\ \omega_r&=-ck(B_{10}+B_{11})/2-\varepsilon_{z\theta},\\ \omega_\theta&=-k(B_{10}-B_{11})/2+\varepsilon_{zr}.\end{aligned}\tag{36}
@@ -436,13 +436,13 @@ $\Theta=\operatorname{tr}\varepsilon$。剪应变为张量分量。轴上分支�
 
 ## 10A  从柱坐标位移到应变和旋转
 
-先讨论单个波数、$r>0$ 和零阶差分。记 $J=J_m(x)$，$x=kr$，点号在本节只表示对 $x$ 求导。径向与方位分量的角因子分别为第 10 节的 $F$ 和 $G$。对两个水平势取梯度并作叉乘。
+先讨论单个波数、 $r>0$ 和零阶差分。记 $J=J_m(x)$， $x=kr$，点号在本节只表示对 $x$ 求导。径向与方位分量的角因子分别为第 10 节的 $F$ 和 $G$。对两个水平势取梯度并作叉乘。
 
 $$
 \begin{aligned}u_r&=(V\dot J+cmWJ/x)F,& u_\theta&=(-cmVJ/x-W\dot J)G,\\ u_z&=UJF,& \Theta&=(U'-kV)JF.\end{aligned}\tag{36a}
 $$
 
-用式 (33) 展开，令 $b_\pm=(V\pm cW)J_{m\mp1}/2$，则 $u_r=(b_+-b_-)F$，$u_\theta=-c(b_++b_-)G$。同样将 $V,W$ 换成 $X,S$ 即得两个剪切牵引分量。
+用式 (33) 展开，令 $b_\pm=(V\pm cW)J_{m\mp1}/2$，则 $u_r=(b_+-b_-)F$， $u_\theta=-c(b_++b_-)G$。同样将 $V,W$ 换成 $X,S$ 即得两个剪切牵引分量。
 
 ### 极坐标基底也随方位变化
 
@@ -476,7 +476,7 @@ $$
 W(f)=\int_0^\tau w(t)e^{-i2\pi ft}dt=\frac{i(e^{-i2\pi x}-1)}{2\pi x(1-x^2)},\quad W(0)=1,\quad W(1/\tau)=-1/2.\tag{38}
 $$
 
-在 $|x-1|\le10^{-4}$ 附近，程序用 $-1/[x(1+x)]$。类型 0 为自定义矩率，需在时长与类型行之后写点数 $n_w$ 和样值，$2\le n_w\le1024$。相邻点间隔 $h=\tau/(n_w-1)$。程序精确积分分段线性插值，零频取梯形面积，不自动归一。
+在 $|x-1|\le10^{-4}$ 附近，程序用 $-1/[x(1+x)]$。类型 0 为自定义矩率，需在时长与类型行之后写点数 $n_w$ 和样值， $2\le n_w\le1024$。相邻点间隔 $h=\tau/(n_w-1)$。程序精确积分分段线性插值，零频取梯形面积，不自动归一。
 
 $$
 W_0(f)=\sum_{n=0}^{n_w-2}e^{-i2\pi fnh}\int_0^h\left[w_n+(w_{n+1}-w_n)t/h\right]e^{-i2\pi ft}\,dt.\tag{39}
@@ -484,21 +484,21 @@ $$
 
 ### 时间归算与反变换
 
-令 $s=i\Omega$，$K_l$ 为积分及展平修正后的频谱。仪器项 $H(s)=A\prod(s-z_a)/\prod(s-p_b)$，默认 $H=1$。实现仅在 $|A|\ne1$ 时乘增益。对 $f_l=l\Delta f$ 先移相再施加仪器与源谱。
+令 $s=i\Omega$， $K_l$ 为积分及展平修正后的频谱。仪器项 $H(s)=A\prod(s-z_a)/\prod(s-p_b)$，默认 $H=1$。实现仅在 $|A|\ne1$ 时乘增益。对 $f_l=l\Delta f$ 先移相再施加仪器与源谱。
 
 $$
 \begin{aligned}C_l&=K_l e^{s_l t_{0,ji}}H(s_l)W(f_l),\qquad 0\le l<n_f,\\ x_n&=\Delta f\,e^{-2\pi f_i n\Delta t}\operatorname{Re}\sum_{l=0}^{N-1}C_l e^{i2\pi ln/N}.\end{aligned}\tag{40}
 $$
 
-补齐 $C_{N-l}=\overline{C_l}$（$1\le l<n_f$），设 $C_{n_f}=0$。只写前 $n_t$ 点。类型 0、1 输出速率，类型 2 在 Fortran 中输出 $\Delta t\sum_{u=0}^n x_u$。ASCII 首列是 $t_{\rm start}+n\Delta t$，物理时刻还要加各道的 $r/v_{\rm red}$。
+补齐 $C_{N-l}=\overline{C_l}$（ $1\le l<n_f$），设 $C_{n_f}=0$。只写前 $n_t$ 点。类型 0、1 输出速率，类型 2 在 Fortran 中输出 $\Delta t\sum_{u=0}^n x_u$。ASCII 首列是 $t_{\rm start}+n\Delta t$，物理时刻还要加各道的 $r/v_{\rm red}$。
 
-程序内部用双精度求解。时间、波形和分层模型表在输出前转为 float32，按 ES17.8E3 保留九位有效数字。按空白分列并读成 float32 可恢复原值。若时间起点很大，相邻时刻可能舍入到同一个数，此时按输入起点、采样间隔和样点编号重建时间轴。
+程序内部用双精度求解。文本输出时，时间、波形和分层模型表转为 float32，按 ES17.8E3 保留九位有效数字。按空白分列并读成 float32 可恢复原值。若时间起点很大，相邻时刻可能舍入到同一个数，此时按输入起点、采样间隔和样点编号重建时间轴。
 
 ## 12  震源合成、坐标和分量顺序
 
 用下标 $N,E,D$ 表示北、东、下。Fortran 模式 1 的矩张量顺序是 `NN EE DD NE ED ND`。Python 的六元 `focal_mechanism` 依次为 `NN NE ND EE ED DD`。两者单位都是 N·m。把相同的六个数直接从一个接口复制到另一个接口，会改变震源。
 
-Fortran 模式 2 令走向单位向量为 $a$、下倾向量为 $b$，滑动角为 $\psi$。取 $u=a\cos\psi-b\sin\psi$、$n=a\times b$，则旋转矩阵 $R_s$ 和源张量满足
+Fortran 模式 2 令走向单位向量为 $a$、下倾向量为 $b$，滑动角为 $\psi$。取 $u=a\cos\psi-b\sin\psi$、 $n=a\times b$，则旋转矩阵 $R_s$ 和源张量满足
 
 $$
 \begin{aligned}R_s&=[(u-n)/\sqrt 2,\ a\sin\psi+b\cos\psi,\ (u+n)/\sqrt 2],\\M&=R_s\,\operatorname{diag}(I-C/2+D,I-C/2,I+C-D)\,R_s^{\mathsf T}.\end{aligned}\tag{41}
@@ -508,7 +508,7 @@ $I,C,D$ 是输入的各向同性矩、CLVD 矩和双力偶矩。走向 $\phi$ �
 
 ### 方位角权重
 
-令 $\alpha$ 为震源指向接收点的方位角，$I=\operatorname{tr}M/3,\ D_2=(M_{NN}-M_{EE})/2$。由 $e_r=(\cos\alpha,\sin\alpha,0)$ 和 $e_\theta=(-\sin\alpha,\cos\alpha,0)$ 投影出 $M_{rr},M_{r\theta},M_{rD},M_{\theta D}$。代入第 6 节的源基，得到两组权重。
+令 $\alpha$ 为震源指向接收点的方位角， $I=\operatorname{tr}M/3,\ D_2=(M_{NN}-M_{EE})/2$。由 $e_r=(\cos\alpha,\sin\alpha,0)$ 和 $e_\theta=(-\sin\alpha,\cos\alpha,0)$ 投影出 $M_{rr},M_{r\theta},M_{rD},M_{\theta D}$。代入第 6 节的源基，得到两组权重。
 
 $$
 \begin{aligned}w_{\rm ex}&=I,\qquad w_{\rm cl}=M_{DD}-I,\\ w_{\rm ss}&=M_{NE}\sin2\alpha+D_2\cos2\alpha,\\ w_{\rm ds}&=M_{ND}\cos\alpha+M_{ED}\sin\alpha,\\ w_{\rm ss}^{T}&=M_{NE}\cos2\alpha-D_2\sin2\alpha,\\ w_{\rm ds}^{T}&=M_{ND}\sin\alpha-M_{ED}\cos\alpha.\end{aligned}\tag{42}
@@ -570,7 +570,7 @@ $$
 
 ### 编译与启动
 
-在 Linux 或 Windows 上安装 GNU Fortran 和 GNU Make，然后在仓库根目录执行 `make -C SourceCode`。程序从标准输入读取输入文件路径，结果写入当前工作目录。请使用新的空目录，路径不要超过 160 个字符。
+安装 GNU Make 和 gfortran，任选下列一组命令。程序从标准输入读取文件路径，长度不超过 160 个字符。请使用新的空目录。
 
 ```bash
 make -C SourceCode
@@ -580,6 +580,7 @@ mkdir run_depths && cd run_depths &&
 
 ```powershell
 # PowerShell
+make -C SourceCode
 $src = (Resolve-Path .\SourceCode).Path
 $inp = (Resolve-Path .\InputFile\qseis_multi.inp).Path
 New-Item -ItemType Directory -Path .\run_depths -ErrorAction Stop
@@ -612,7 +613,7 @@ GROUPED 2
 14.983519 44.950557
 ```
 
-原示例产生 558 个波形文件和 `layered_model.dat`。`ss_z0002.szz` 对应 3 km，`ss_z0005.szz` 对应 20 km。后缀按输入顺序编号，与内部求解顺序无关。
+默认的 `--text` 模式写出 558 个波形文件和 `layered_model.dat`。深度按输入顺序编号，`ss_z0002.szz` 对应 3 km，`ss_z0005.szz` 对应 20 km。在程序名后加 `--binary` 可写出 114 个无表头的 float32 文件。`grn_z0002_szz.bin` 按 3 个距离、6 个基源、128 个样点排列，时间变化最快。指定震源机制与回放已有波形时请用文本模式。
 
 ## 14  Fortran 参数与输出文件
 
@@ -630,7 +631,7 @@ GROUPED 2
 
 **06　附加合成。** 0 关闭。1 后接六个矩张量值和文件名前缀。2 后接各向同性、CLVD、双力偶矩及走向、倾角、滑动角和前缀。3 后接北东下力（N）和前缀。随后给方位开关及角度（度），0 共用一个角，其余逐道给定。若六个基本源全关只开启附加合成，程序会读取已有同名 ASCII 基响应，须保持距离和深度顺序一致。
 
-**07　模型。** 展平开关后给三个分辨率和模型行数，再按行写序号、深度、P 速、S 速、密度、$Q_P,Q_S$。最后给接收侧模型行数，0 共用源侧结构，否则继续给相同格式的记录。
+**07　模型。** 展平开关后给三个分辨率和模型行数，再按行写序号、深度、P 速、S 速、密度、 $Q_P,Q_S$。最后给接收侧模型行数，0 共用源侧结构，否则继续给相同格式的记录。
 
 ## 15  Python 建库与应力读取
 
@@ -685,7 +686,7 @@ if __name__ == "__main__":
 
 ### 记录布局与续算
 
-距离全局索引 $i$ 从零开始。组号为 $\lfloor i/N_g\rfloor$，组内道号 $u=i\bmod N_g$，$N_g=$ `N_each_group`。每个分量文件按距离、基本源、时间存储 float32。源索引 $b$ 的样点 $n$ 的字节偏移为
+距离全局索引 $i$ 从零开始。组号为 $\lfloor i/N_g\rfloor$，组内道号 $u=i\bmod N_g$， $N_g=$ `N_each_group`。每个分量文件按距离、基本源、时间存储 float32。源索引 $b$ 的样点 $n$ 的字节偏移为
 
 $$
 \operatorname{offset}=4[(u n_b+b)n_t+n],\quad n_b=\begin{cases}2&\text{ss, ds}\\4&\text{ex, ss, ds, cl}.\end{cases}\tag{44}
@@ -701,7 +702,7 @@ $$
 
 ### 单进程内存
 
-$n_c$ 为实际保留的源与分量组合数，$B$ 为内部批量，$n_r$ 为道数。复双精度按 16 字节计算。主要数组的字节数和批量上限为
+$n_c$ 为实际保留的源与分量组合数， $B$ 为内部批量， $n_r$ 为道数。复双精度按 16 字节计算。主要数组的字节数和批量上限为
 
 $$
 \begin{aligned}M_{\rm bank}&=16n_fn_r n_c B,\quad B_{\max}=\max(1,\lfloor2^{26}/(n_fn_r n_c)\rfloor),\\ M_{\rm field}&=16(6)(6)B(512+2p_d),\quad M_{\rm FFT}=32n_fn_r+24n_f,\\ M_{\rm grns}&=112n_fn_r I_s,\quad M_t=4n_t I_r.\end{aligned}\tag{45}
@@ -745,15 +746,15 @@ def relative_l2(reference, candidate):
 
 ### 轴线、界面与流体
 
-$r=0$ 时实际接收点不能与震源重合。以下采用计算模型中的深度，启用展平时取展平后的深度。$z_j$ 通常为接收深度。若指定独立接收端模型，$z_j$ 取主模型中匹配面（接收端模型底界）的深度。对于单道零震中距记录，`qscut` 用从 $z_s$ 到 $z_j$ 各层的垂向走时求直达 P 波到时 $T_P=\sum_\ell h_\ell/v_{P,\ell}$。设 $d=|z_j-z_s|$。若匹配面与震源等深（$d=0$），只能取 $p_d=0$。
+$r=0$ 时实际接收点不能与震源重合。以下采用计算模型中的深度，启用展平时取展平后的深度。 $z_j$ 通常为接收深度。若指定独立接收端模型， $z_j$ 取主模型中匹配面（接收端模型底界）的深度。对于单道零震中距记录，`qscut` 用从 $z_s$ 到 $z_j$ 各层的垂向走时求直达 P 波到时 $T_P=\sum_\ell h_\ell/v_{P,\ell}$。设 $d=|z_j-z_s|$。若匹配面与震源等深（ $d=0$），只能取 $p_d=0$。
 
-当 $p_d=0$ 时，几何因子 $g_0=1$。当 $p_d>0$ 且 $d>0$ 时，$g_0=d^{-2p_d}$。利用 $J_0(0)=1$、$J_{-1}(x)=-J_1(x)\sim-x/2$ 和 $J_2(x)\sim x^2/8$ 对式 (36) 取极限。用式 (35) 的 $y_l$ 定义 $D_0=k(y_2+y_3)/2$ 和 $D_2=ky_2/2$，则 `qswvint.f` 给出的水平分量为
+当 $p_d=0$ 时，几何因子 $g_0=1$。当 $p_d>0$ 且 $d>0$ 时， $g_0=d^{-2p_d}$。利用 $J_0(0)=1$、 $J_{-1}(x)=-J_1(x)\sim-x/2$ 和 $J_2(x)\sim x^2/8$ 对式 (36) 取极限。用式 (35) 的 $y_l$ 定义 $D_0=k(y_2+y_3)/2$ 和 $D_2=ky_2/2$，则 `qswvint.f` 给出的水平分量为
 
 $$
 \begin{aligned}(\varepsilon_{\theta\theta},\varepsilon_{rr},\varepsilon_{r\theta})&=g_0\begin{cases}(-D_0,-y_8+D_0,0)&m=0,\\(0,0,0)&m=1,\\(-D_2,D_2,-cD_2)&m=2,\end{cases}\\(\sigma_{\theta\theta},\sigma_{rr},\sigma_{r\theta})&=\lambda_r B_4(1,1,0)+2\mu_r(\varepsilon_{\theta\theta},\varepsilon_{rr},\varepsilon_{r\theta}).\end{aligned}\tag{47}
 $$
 
-当 $m=0$ 时，$y_2=y_3$ 且 $y_9=0$，故水平剪切分量为零。轴线上 $B_4=\Theta=g_0 y_4 J_m(0)$，当 $m=1,2$ 时该项为零。每项只乘一次 $g_0$。可在相同差分阶数下用邻近正距离检验轴上连续性。检验积分精度时，可加密波数网格并与 $p_d=0$ 的结果对比。源面取上侧解，精确落在材料界面的节点材料索引按下层判断。研究界面应力时分别计算界面上下邻近点。
+当 $m=0$ 时， $y_2=y_3$ 且 $y_9=0$，故水平剪切分量为零。轴线上 $B_4=\Theta=g_0 y_4 J_m(0)$，当 $m=1,2$ 时该项为零。每项只乘一次 $g_0$。可在相同差分阶数下用邻近正距离检验轴上连续性。检验积分精度时，可加密波数网格并与 $p_d=0$ 的结果对比。源面取上侧解，精确落在材料界面的节点材料索引按下层判断。研究界面应力时分别计算界面上下邻近点。
 
 当输入 $v_S\le0.05v_P$ 时，程序将其替换为 $0.045v_P$ 并设置流体掩码。传播时采用动态基，对反向 SV 行和相应耦合项投影，接收基也作投影。SH 步进仍存在。应核对海洋接收点的运动输出掩码及近似的适用性。
 
@@ -792,3 +793,5 @@ $$
 ### 方法出处与版本范围
 
 稳定传播方法背景见 Wang, R. (1999). A simple orthonormalization method for stable and efficient computation of Green’s functions. Bulletin of the Seismological Society of America, 89(3), 733–741. DOI 10.1785/BSSA0890030733。
+
+Zhou, J., Wang, R., & Zhang, Y. (2026). [DynCFS: a program for modelling dynamic Coulomb failure stress changes in layered elastic media](https://doi.org/10.1093/gji/ggaf534). *Geophysical Journal International*, 244(3), ggaf534.

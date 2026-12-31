@@ -427,7 +427,7 @@ W_0(f)=\sum_{n=0}^{n_w-2}e^{-i2\pi fnh}\int_0^h\left[w_n+(w_{n+1}-w_n)t/h\right]
 \begin{aligned}C_l&=K_l e^{s_l t_{0,ji}}H(s_l)W(f_l),\qquad 0\le l<n_f,\\ x_n&=\Delta f\,e^{-2\pi f_i n\Delta t}\operatorname{Re}\sum_{l=0}^{N-1}C_l e^{i2\pi ln/N}.\end{aligned}\tag{40}
 \end{equation*}
 补齐 $C_{N-l}=\overline{C_l}$（$1\le l<n_f$），设 $C_{n_f}=0$。只写前 $n_t$ 点。类型 0、1 输出速率，类型 2 在 Fortran 中输出 $\Delta t\sum_{u=0}^n x_u$。ASCII 首列是 $t_{\rm start}+n\Delta t$，物理时刻还要加各道的 $r/v_{\rm red}$。\par
-程序内部用双精度求解。时间、波形和分层模型表在输出前转为 float32，按 ES17.8E3 保留九位有效数字。按空白分列并读成 float32 可恢复原值。若时间起点很大，相邻时刻可能舍入到同一个数，此时按输入起点、采样间隔和样点编号重建时间轴。\par
+程序内部用双精度求解。文本输出时，时间、波形和分层模型表转为 float32，按 ES17.8E3 保留九位有效数字。按空白分列并读成 float32 可恢复原值。若时间起点很大，相邻时刻可能舍入到同一个数，此时按输入起点、采样间隔和样点编号重建时间轴。\par
 \sect{12}{震源合成、坐标和分量顺序}\label{pg12}
 \normalbody\fontsize{11.1}{16.5}\selectfont
 用下标 $N,E,D$ 表示北、东、下。Fortran 模式 1 的矩张量顺序是 \inlinecode{NN EE DD NE ED ND}。Python 的六元 \inlinecode{focal\_\allowbreak{}mechanism} 依次为 \inlinecode{NN NE ND EE ED DD}。两者单位都是 N·m。把相同的六个数直接从一个接口复制到另一个接口，会改变震源。\par
@@ -473,7 +473,7 @@ Q=\begin{bmatrix}\sin\alpha&\cos\alpha&0\\\cos\alpha&-\sin\alpha&0\\0&0&-1\end{b
 \normalbody\fontsize{11.1}{16.5}\selectfont
 以下命令从独立 QSEIS2027 仓库根目录开始。若使用 pygrnwang 源码包，源码和示例都位于 \inlinecode{fortran\_\allowbreak{}src\_\allowbreak{}codes/qseis2027\_\allowbreak{}src}，将命令中的 \inlinecode{SourceCode} 与 \inlinecode{InputFile} 都替换为这个目录。运行无需 Python。\par
 \subt{编译与启动}
-在 Linux 或 Windows 上安装 GNU Fortran 和 GNU Make，然后在仓库根目录执行 \inlinecode{make -C SourceCode}。程序从标准输入读取输入文件路径，结果写入当前工作目录。请使用新的空目录，路径不要超过 160 个字符。\par
+安装 GNU Make 和 gfortran，任选下列一组命令。程序从标准输入读取文件路径，长度不超过 160 个字符。请使用新的空目录。\par
 \begin{Verbatim}[fontsize=\footnotesize,baselinestretch=0.99,frame=leftline,framesep=5pt,rulecolor=\color{teal},xleftmargin=7pt,breaklines=true]
 make -C SourceCode
 mkdir run_depths && cd run_depths &&
@@ -481,6 +481,7 @@ mkdir run_depths && cd run_depths &&
 \end{Verbatim}
 \begin{Verbatim}[fontsize=\footnotesize,baselinestretch=0.99,frame=leftline,framesep=5pt,rulecolor=\color{teal},xleftmargin=7pt,breaklines=true]
 # PowerShell
+make -C SourceCode
 $src = (Resolve-Path .\SourceCode).Path
 $inp = (Resolve-Path .\InputFile\qseis_multi.inp).Path
 New-Item -ItemType Directory -Path .\run_depths -ErrorAction Stop
@@ -506,7 +507,7 @@ GROUPED 2
 15.000000 45.000000
 14.983519 44.950557
 \end{Verbatim}
-原示例产生 558 个波形文件和 \inlinecode{layered\_\allowbreak{}model.dat}。\inlinecode{ss\_\allowbreak{}z0002.szz} 对应 3 km，\inlinecode{ss\_\allowbreak{}z0005.szz} 对应 20 km。后缀按输入顺序编号，与内部求解顺序无关。\par
+默认的 \inlinecode{--text} 模式写出 558 个波形文件和 \inlinecode{layered\_\allowbreak{}model.dat}。深度按输入顺序编号，\inlinecode{ss\_\allowbreak{}z0002.szz} 对应 3 km，\inlinecode{ss\_\allowbreak{}z0005.szz} 对应 20 km。在程序名后加 \inlinecode{--binary} 可写出 114 个无表头的 float32 文件。\inlinecode{grn\_\allowbreak{}z0002\_\allowbreak{}szz.bin} 按 3 个距离、6 个基源、128 个样点排列，时间变化最快。指定震源机制与回放已有波形时请用文本模式。\par
 \sect{14}{Fortran 参数与输出文件}\label{pg14}
 \normalbody\fontsize{11.9}{18.4}\selectfont
 接收距离之后按下列顺序填写。建议复制 \inlinecode{qseis\_\allowbreak{}multi.inp} 再改值，保留示例中的零点、极点占位行。\inlinecode{getdata} 跳过以井号开头的注释行，直接按列表读取的数值行中不能插入注释。\par
@@ -632,4 +633,5 @@ $r=0$ 时实际接收点不能与震源重合。以下采用计算模型中的�
 {\bfseries 积分与合成。} \inlinecode{qswvint.f}、\inlinecode{qsbsj.f}、\inlinecode{taper.f} 执行空间积分，\inlinecode{qsmultis.f} 组合震源，\inlinecode{qswavelet.f} 和 \inlinecode{qsfftinv.f} 恢复时间序列。\inlinecode{create\_\allowbreak{}qseis2027\_\allowbreak{}bulk.py} 与 \inlinecode{create\_\allowbreak{}qseis2027.py} 建库。\inlinecode{read\_\allowbreak{}qseis2027.py}、\inlinecode{\_\allowbreak{}qseis.py} 和 \inlinecode{geo.py} 负责读取、时间轴和旋转。\par
 \subt{方法出处与版本范围}
 稳定传播方法背景见 Wang, R. (1999). A simple orthonormalization method for stable and efficient computation of Green’s functions. Bulletin of the Seismological Society of America, 89(3), 733–741. DOI 10.1785/BSSA0890030733。\par
+Zhou, J., Wang, R., \& Zhang, Y. (2026). DynCFS: a program for modelling dynamic Coulomb failure stress changes in layered elastic media. \emph{Geophysical Journal International}, 244(3), ggaf534. \href{https://doi.org/10.1093/gji/ggaf534}{DOI 10.1093/gji/ggaf534}.\par
 \end{document}
