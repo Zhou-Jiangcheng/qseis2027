@@ -144,12 +144,11 @@ GROUPED 2
 
 ### Zero epicentral distance
 
-A single trace at $r=0$ is valid when the source and receiver are at different depths. Let $d=|z_r-z_s|$ in metres in the computational model, using flattened depths when applicable. For wavenumber $k$ and difference order $p_d$ (`ndtrans`), the axial weight and Bessel limit are
+A single trace at $r=0$ is valid when the source and receiver are at different depths. Let $d=|z_r-z_s|$ in metres in the computational model, using flattened depths when applicable. Let $k$ be the wavenumber and $p_d$ the difference order (`ndtrans`).
 
-```math
-g(0)=\begin{cases}1 & p_d=0,\\ d^{-2p_d} & p_d>0,\ d>0,\end{cases}
-\qquad \lim_{r\to0}\frac{J_1(kr)}{r}=\frac{k}{2}.
-```
+- For $p_d=0$, the geometric weight is $g(0)=1$.
+- For $p_d>0$ and $d>0$, the weight is $g(0)=d^{-2p_d}$.
+- In both cases, $\lim_{r\to 0}\frac{J_1(kr)}{r}=\frac{k}{2}$.
 
 With a separate receiver model, use its base depth for $z_r$. If that base lies at source depth, set `ndtrans=0` for a profile containing zero range.
 
