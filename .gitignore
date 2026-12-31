@@ -1,0 +1,11 @@
+*.o
+*.bin
+*.exe
+*.obj
+*.mod
+*.vs
+*.code
+.vs/
+.idea/
+.vscode/
+test/

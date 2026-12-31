@@ -1,0 +1,845 @@
+{
+  "full": {
+    "depths_km": [
+      0,
+      3,
+      7,
+      13,
+      20,
+      24
+    ],
+    "nt": 128,
+    "distances_km": [
+      10,
+      45,
+      80
+    ],
+    "model_rows": 30,
+    "stress_only": false,
+    "window": false,
+    "mode": "MULTI",
+    "batches": [
+      [
+        6,
+        83
+      ]
+    ],
+    "seconds": {
+      "original": [
+        10.384319094999967
+      ],
+      "multi": [
+        3.8201562109999827
+      ]
+    },
+    "median_seconds": {
+      "original": 10.384319094999967,
+      "multi": 3.8201562109999827
+    },
+    "speedup": 2.7182969809189337,
+    "files": 558,
+    "groups": {
+      "displacement": {
+        "files": 90,
+        "changed_samples": 34427,
+        "nonzero_files": 90,
+        "relative_l2": {
+          "moment": 3.850772980986547e-05,
+          "force": 0.0003290859687478864
+        },
+        "worst_file": "fh_z0001.tt",
+        "worst_relative_l2": 0.00068570149198595,
+        "max_abs": 1.4458502057046753e-19
+      },
+      "volume": {
+        "files": 36,
+        "changed_samples": 13771,
+        "nonzero_files": 36,
+        "relative_l2": {
+          "moment": 2.4302155037849552e-06,
+          "force": 1.327916834430762e-05
+        },
+        "worst_file": "fz_z0004.tv",
+        "worst_relative_l2": 3.149913467597653e-05,
+        "max_abs": 1.772840272359612e-25
+      },
+      "strain": {
+        "files": 180,
+        "changed_samples": 65425,
+        "nonzero_files": 171,
+        "relative_l2": {
+          "moment": 2.0490571511997474e-06,
+          "force": 1.1046428691680006e-05
+        },
+        "worst_file": "fh_z0004.ezt",
+        "worst_relative_l2": 9.965084774698671e-05,
+        "max_abs": 2.486528705772018e-25
+      },
+      "stress": {
+        "files": 180,
+        "changed_samples": 63115,
+        "nonzero_files": 165,
+        "relative_l2": {
+          "moment": 2.0443687143037626e-06,
+          "force": 1.1091389903113926e-05
+        },
+        "worst_file": "fz_z0004.stt",
+        "worst_relative_l2": 0.00011604612055635837,
+        "max_abs": 1.55500084345663e-14
+      },
+      "rotation": {
+        "files": 72,
+        "changed_samples": 27522,
+        "nonzero_files": 72,
+        "relative_l2": {
+          "moment": 2.095006154003217e-06,
+          "force": 9.85101312416211e-06
+        },
+        "worst_file": "fh_z0004.or",
+        "worst_relative_l2": 6.537211141095171e-05,
+        "max_abs": 2.477141185385626e-25
+      }
+    },
+    "single_regression": {
+      "depth_km": 3,
+      "identical": true,
+      "groups": {
+        "displacement": {
+          "files": 15,
+          "changed_samples": 0,
+          "nonzero_files": 15,
+          "relative_l2": {
+            "moment": 0.0,
+            "force": 0.0
+          },
+          "worst_file": "ex_z0002.tz",
+          "worst_relative_l2": 0.0,
+          "max_abs": 0.0
+        },
+        "volume": {
+          "files": 6,
+          "changed_samples": 0,
+          "nonzero_files": 6,
+          "relative_l2": {
+            "moment": 0.0,
+            "force": 0.0
+          },
+          "worst_file": "ex_z0002.tv",
+          "worst_relative_l2": 0.0,
+          "max_abs": 0.0
+        },
+        "strain": {
+          "files": 30,
+          "changed_samples": 0,
+          "nonzero_files": 30,
+          "relative_l2": {
+            "moment": 0.0,
+            "force": 0.0
+          },
+          "worst_file": "ex_z0002.ezz",
+          "worst_relative_l2": 0.0,
+          "max_abs": 0.0
+        },
+        "stress": {
+          "files": 30,
+          "changed_samples": 0,
+          "nonzero_files": 30,
+          "relative_l2": {
+            "moment": 0.0,
+            "force": 0.0
+          },
+          "worst_file": "ex_z0002.szz",
+          "worst_relative_l2": 0.0,
+          "max_abs": 0.0
+        },
+        "rotation": {
+          "files": 12,
+          "changed_samples": 0,
+          "nonzero_files": 12,
+          "relative_l2": {
+            "moment": 0.0,
+            "force": 0.0
+          },
+          "worst_file": "ex_z0002.ot",
+          "worst_relative_l2": 0.0,
+          "max_abs": 0.0
+        }
+      }
+    }
+  },
+  "stress": {
+    "depths_km": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      12,
+      14,
+      16,
+      20,
+      24
+    ],
+    "nt": 128,
+    "distances_km": [
+      10,
+      45,
+      80
+    ],
+    "model_rows": 30,
+    "stress_only": true,
+    "window": false,
+    "mode": "MULTI",
+    "batches": [
+      [
+        10,
+        83
+      ]
+    ],
+    "seconds": {
+      "original": [
+        20.127025764999985
+      ],
+      "multi": [
+        5.44450020000005
+      ]
+    },
+    "median_seconds": {
+      "original": 20.127025764999985,
+      "multi": 5.44450020000005
+    },
+    "speedup": 3.696762792845485,
+    "files": 300,
+    "groups": {
+      "stress": {
+        "files": 300,
+        "changed_samples": 109204,
+        "nonzero_files": 285,
+        "relative_l2": {
+          "moment": 2.1449164657185684e-06,
+          "force": 1.2207567835283482e-05
+        },
+        "worst_file": "fh_z0006.szt",
+        "worst_relative_l2": 0.00010824789739404132,
+        "max_abs": 1.5777891612996513e-14
+      }
+    },
+    "single_regression": {
+      "depth_km": 2,
+      "identical": true,
+      "groups": {
+        "stress": {
+          "files": 30,
+          "changed_samples": 0,
+          "nonzero_files": 30,
+          "relative_l2": {
+            "moment": 0.0,
+            "force": 0.0
+          },
+          "worst_file": "ex_z0002.szz",
+          "worst_relative_l2": 0.0,
+          "max_abs": 0.0
+        }
+      }
+    }
+  },
+  "fixed": {
+    "depths_km": [
+      0,
+      3,
+      7,
+      13,
+      20,
+      24
+    ],
+    "nt": 128,
+    "distances_km": [
+      10,
+      45,
+      80
+    ],
+    "model_rows": 10,
+    "stress_only": false,
+    "window": false,
+    "mode": "MULTI",
+    "batches": [
+      [
+        6,
+        59
+      ]
+    ],
+    "seconds": {
+      "original": [
+        6.6016135059999215
+      ],
+      "multi": [
+        2.3062269969999534
+      ]
+    },
+    "median_seconds": {
+      "original": 6.6016135059999215,
+      "multi": 2.3062269969999534
+    },
+    "speedup": 2.862516792400577,
+    "files": 558,
+    "groups": {
+      "displacement": {
+        "files": 90,
+        "changed_samples": 33741,
+        "nonzero_files": 90,
+        "relative_l2": {
+          "moment": 9.717452099997922e-15,
+          "force": 6.310778845176943e-15
+        },
+        "worst_file": "fh_z0004.tz",
+        "worst_relative_l2": 8.364739675184507e-14,
+        "max_abs": 6.155272102261606e-30
+      },
+      "volume": {
+        "files": 36,
+        "changed_samples": 13567,
+        "nonzero_files": 36,
+        "relative_l2": {
+          "moment": 1.861888285112019e-14,
+          "force": 9.916970153202228e-15
+        },
+        "worst_file": "ds_z0003.tv",
+        "worst_relative_l2": 4.279649949885448e-14,
+        "max_abs": 2.971649718878743e-34
+      },
+      "strain": {
+        "files": 180,
+        "changed_samples": 64475,
+        "nonzero_files": 171,
+        "relative_l2": {
+          "moment": 1.960037000447385e-14,
+          "force": 9.29310707070371e-15
+        },
+        "worst_file": "cl_z0003.ezr",
+        "worst_relative_l2": 7.786547663185649e-14,
+        "max_abs": 5.416677968589101e-34
+      },
+      "stress": {
+        "files": 180,
+        "changed_samples": 62297,
+        "nonzero_files": 165,
+        "relative_l2": {
+          "moment": 1.8320657924417163e-14,
+          "force": 9.961126978135778e-15
+        },
+        "worst_file": "cl_z0004.szz",
+        "worst_relative_l2": 6.187264825787123e-14,
+        "max_abs": 5.562789619419111e-23
+      },
+      "rotation": {
+        "files": 72,
+        "changed_samples": 27039,
+        "nonzero_files": 72,
+        "relative_l2": {
+          "moment": 1.455873005796525e-14,
+          "force": 1.0083698944224113e-14
+        },
+        "worst_file": "fh_z0003.ot",
+        "worst_relative_l2": 5.0007619676891685e-14,
+        "max_abs": 1.5287068933573685e-33
+      }
+    },
+    "single_regression": {
+      "depth_km": 3,
+      "identical": true,
+      "groups": {
+        "displacement": {
+          "files": 15,
+          "changed_samples": 0,
+          "nonzero_files": 15,
+          "relative_l2": {
+            "moment": 0.0,
+            "force": 0.0
+          },
+          "worst_file": "ex_z0002.tz",
+          "worst_relative_l2": 0.0,
+          "max_abs": 0.0
+        },
+        "volume": {
+          "files": 6,
+          "changed_samples": 0,
+          "nonzero_files": 6,
+          "relative_l2": {
+            "moment": 0.0,
+            "force": 0.0
+          },
+          "worst_file": "ex_z0002.tv",
+          "worst_relative_l2": 0.0,
+          "max_abs": 0.0
+        },
+        "strain": {
+          "files": 30,
+          "changed_samples": 0,
+          "nonzero_files": 30,
+          "relative_l2": {
+            "moment": 0.0,
+            "force": 0.0
+          },
+          "worst_file": "ex_z0002.ezz",
+          "worst_relative_l2": 0.0,
+          "max_abs": 0.0
+        },
+        "stress": {
+          "files": 30,
+          "changed_samples": 0,
+          "nonzero_files": 30,
+          "relative_l2": {
+            "moment": 0.0,
+            "force": 0.0
+          },
+          "worst_file": "ex_z0002.szz",
+          "worst_relative_l2": 0.0,
+          "max_abs": 0.0
+        },
+        "rotation": {
+          "files": 12,
+          "changed_samples": 0,
+          "nonzero_files": 12,
+          "relative_l2": {
+            "moment": 0.0,
+            "force": 0.0
+          },
+          "worst_file": "ex_z0002.ot",
+          "worst_relative_l2": 0.0,
+          "max_abs": 0.0
+        }
+      }
+    }
+  },
+  "grouped": {
+    "depths_km": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      12,
+      14,
+      16,
+      20,
+      24
+    ],
+    "nt": 128,
+    "distances_km": [
+      10,
+      45,
+      80
+    ],
+    "model_rows": 30,
+    "stress_only": true,
+    "window": false,
+    "mode": "GROUPED",
+    "batches": [
+      [
+        1,
+        76
+      ],
+      [
+        2,
+        77
+      ],
+      [
+        2,
+        78
+      ],
+      [
+        2,
+        80
+      ],
+      [
+        1,
+        81
+      ],
+      [
+        1,
+        82
+      ],
+      [
+        1,
+        83
+      ]
+    ],
+    "seconds": {
+      "original": [
+        19.80283702500003
+      ],
+      "multi": [
+        13.804482951000011
+      ]
+    },
+    "median_seconds": {
+      "original": 19.80283702500003,
+      "multi": 13.804482951000011
+    },
+    "speedup": 1.4345221835031128,
+    "files": 300,
+    "groups": {
+      "stress": {
+        "files": 300,
+        "changed_samples": 67930,
+        "nonzero_files": 285,
+        "relative_l2": {
+          "moment": 2.2225555263413195e-14,
+          "force": 8.002800742304619e-15
+        },
+        "worst_file": "ds_z0006.szz",
+        "worst_relative_l2": 1.3128534957325955e-13,
+        "max_abs": 4.714929491552258e-23
+      }
+    },
+    "single_regression": {
+      "depth_km": 2,
+      "identical": true,
+      "groups": {
+        "stress": {
+          "files": 30,
+          "changed_samples": 0,
+          "nonzero_files": 30,
+          "relative_l2": {
+            "moment": 0.0,
+            "force": 0.0
+          },
+          "worst_file": "ex_z0002.szz",
+          "worst_relative_l2": 0.0,
+          "max_abs": 0.0
+        }
+      }
+    }
+  },
+  "window": {
+    "depths_km": [
+      22,
+      10,
+      2,
+      15
+    ],
+    "nt": 64,
+    "distances_km": [
+      5,
+      25,
+      45
+    ],
+    "model_rows": 5,
+    "stress_only": false,
+    "window": true,
+    "mode": "MULTI",
+    "batches": [
+      [
+        4,
+        8
+      ]
+    ],
+    "seconds": {
+      "original": [
+        0.114700546999984
+      ],
+      "multi": [
+        0.0753144849999785
+      ]
+    },
+    "median_seconds": {
+      "original": 0.114700546999984,
+      "multi": 0.0753144849999785
+    },
+    "speedup": 1.5229546746554363,
+    "files": 372,
+    "groups": {
+      "displacement": {
+        "files": 60,
+        "changed_samples": 11343,
+        "nonzero_files": 60,
+        "relative_l2": {
+          "moment": 6.033904562792892e-15,
+          "force": 5.758220075175042e-15
+        },
+        "worst_file": "ss_z0002.tz",
+        "worst_relative_l2": 5.153030581286298e-14,
+        "max_abs": 1.072850831100576e-28
+      },
+      "volume": {
+        "files": 24,
+        "changed_samples": 4547,
+        "nonzero_files": 24,
+        "relative_l2": {
+          "moment": 5.834131163190704e-15,
+          "force": 8.684741668430429e-15
+        },
+        "worst_file": "ds_z0002.tv",
+        "worst_relative_l2": 2.9854506226059506e-14,
+        "max_abs": 6.211124070648836e-33
+      },
+      "strain": {
+        "files": 120,
+        "changed_samples": 22623,
+        "nonzero_files": 120,
+        "relative_l2": {
+          "moment": 8.263960479770794e-15,
+          "force": 6.879445724540657e-15
+        },
+        "worst_file": "ss_z0002.ezt",
+        "worst_relative_l2": 1.069995324314972e-13,
+        "max_abs": 8.955574241400647e-33
+      },
+      "stress": {
+        "files": 120,
+        "changed_samples": 22654,
+        "nonzero_files": 120,
+        "relative_l2": {
+          "moment": 7.973353175306079e-15,
+          "force": 6.962729093919827e-15
+        },
+        "worst_file": "ss_z0002.szt",
+        "worst_relative_l2": 1.0682012042124714e-13,
+        "max_abs": 6.0218748593860415e-22
+      },
+      "rotation": {
+        "files": 48,
+        "changed_samples": 9040,
+        "nonzero_files": 48,
+        "relative_l2": {
+          "moment": 8.456756587411846e-15,
+          "force": 4.7792330882380314e-15
+        },
+        "worst_file": "cl_z0002.ot",
+        "worst_relative_l2": 4.3535359971117757e-14,
+        "max_abs": 4.8148248609680896e-33
+      }
+    },
+    "single_regression": {
+      "depth_km": 22,
+      "identical": true,
+      "groups": {
+        "displacement": {
+          "files": 15,
+          "changed_samples": 0,
+          "nonzero_files": 15,
+          "relative_l2": {
+            "moment": 0.0,
+            "force": 0.0
+          },
+          "worst_file": "ex_z0001.tz",
+          "worst_relative_l2": 0.0,
+          "max_abs": 0.0
+        },
+        "volume": {
+          "files": 6,
+          "changed_samples": 0,
+          "nonzero_files": 6,
+          "relative_l2": {
+            "moment": 0.0,
+            "force": 0.0
+          },
+          "worst_file": "ex_z0001.tv",
+          "worst_relative_l2": 0.0,
+          "max_abs": 0.0
+        },
+        "strain": {
+          "files": 30,
+          "changed_samples": 0,
+          "nonzero_files": 30,
+          "relative_l2": {
+            "moment": 0.0,
+            "force": 0.0
+          },
+          "worst_file": "ex_z0001.ezz",
+          "worst_relative_l2": 0.0,
+          "max_abs": 0.0
+        },
+        "stress": {
+          "files": 30,
+          "changed_samples": 0,
+          "nonzero_files": 30,
+          "relative_l2": {
+            "moment": 0.0,
+            "force": 0.0
+          },
+          "worst_file": "ex_z0001.szz",
+          "worst_relative_l2": 0.0,
+          "max_abs": 0.0
+        },
+        "rotation": {
+          "files": 12,
+          "changed_samples": 0,
+          "nonzero_files": 12,
+          "relative_l2": {
+            "moment": 0.0,
+            "force": 0.0
+          },
+          "worst_file": "ex_z0001.ot",
+          "worst_relative_l2": 0.0,
+          "max_abs": 0.0
+        }
+      }
+    }
+  },
+  "near": {
+    "depths_km": [
+      1,
+      6,
+      14
+    ],
+    "nt": 32,
+    "distances_km": [
+      0,
+      2,
+      4
+    ],
+    "model_rows": 5,
+    "stress_only": false,
+    "window": false,
+    "mode": "MULTI",
+    "batches": [
+      [
+        3,
+        3
+      ]
+    ],
+    "seconds": {
+      "original": [
+        0.06767265599995653
+      ],
+      "multi": [
+        0.04292434799998546
+      ]
+    },
+    "median_seconds": {
+      "original": 0.06767265599995653,
+      "multi": 0.04292434799998546
+    },
+    "speedup": 1.576556410361305,
+    "files": 279,
+    "groups": {
+      "displacement": {
+        "files": 45,
+        "changed_samples": 3339,
+        "nonzero_files": 45,
+        "relative_l2": {
+          "moment": 6.332703487694164e-15,
+          "force": 2.474646882060347e-15
+        },
+        "worst_file": "ds_z0001.tt",
+        "worst_relative_l2": 1.8671902701012016e-14,
+        "max_abs": 1.0551014607331033e-29
+      },
+      "volume": {
+        "files": 18,
+        "changed_samples": 1327,
+        "nonzero_files": 18,
+        "relative_l2": {
+          "moment": 4.56510055870559e-15,
+          "force": 5.765327061526678e-15
+        },
+        "worst_file": "ds_z0001.tv",
+        "worst_relative_l2": 3.0156332963731733e-14,
+        "max_abs": 1.3000027124613842e-33
+      },
+      "strain": {
+        "files": 90,
+        "changed_samples": 6950,
+        "nonzero_files": 90,
+        "relative_l2": {
+          "moment": 8.189905666792022e-15,
+          "force": 5.715720729052711e-15
+        },
+        "worst_file": "ds_z0001.ert",
+        "worst_relative_l2": 5.113005040592246e-14,
+        "max_abs": 2.744450170751811e-33
+      },
+      "stress": {
+        "files": 90,
+        "changed_samples": 6949,
+        "nonzero_files": 90,
+        "relative_l2": {
+          "moment": 7.573945482804534e-15,
+          "force": 6.147247341335716e-15
+        },
+        "worst_file": "ds_z0001.srt",
+        "worst_relative_l2": 5.3652800762018075e-14,
+        "max_abs": 1.9356026333740848e-22
+      },
+      "rotation": {
+        "files": 36,
+        "changed_samples": 2505,
+        "nonzero_files": 36,
+        "relative_l2": {
+          "moment": 6.743859636105768e-15,
+          "force": 4.204751500583945e-15
+        },
+        "worst_file": "ex_z0003.ot",
+        "worst_relative_l2": 2.268786771674938e-14,
+        "max_abs": 2.8648207922760133e-33
+      }
+    },
+    "single_regression": {
+      "depth_km": 1,
+      "identical": true,
+      "groups": {
+        "displacement": {
+          "files": 15,
+          "changed_samples": 0,
+          "nonzero_files": 15,
+          "relative_l2": {
+            "moment": 0.0,
+            "force": 0.0
+          },
+          "worst_file": "ex_z0001.tz",
+          "worst_relative_l2": 0.0,
+          "max_abs": 0.0
+        },
+        "volume": {
+          "files": 6,
+          "changed_samples": 0,
+          "nonzero_files": 6,
+          "relative_l2": {
+            "moment": 0.0,
+            "force": 0.0
+          },
+          "worst_file": "ex_z0001.tv",
+          "worst_relative_l2": 0.0,
+          "max_abs": 0.0
+        },
+        "strain": {
+          "files": 30,
+          "changed_samples": 0,
+          "nonzero_files": 30,
+          "relative_l2": {
+            "moment": 0.0,
+            "force": 0.0
+          },
+          "worst_file": "ex_z0001.ezz",
+          "worst_relative_l2": 0.0,
+          "max_abs": 0.0
+        },
+        "stress": {
+          "files": 30,
+          "changed_samples": 0,
+          "nonzero_files": 30,
+          "relative_l2": {
+            "moment": 0.0,
+            "force": 0.0
+          },
+          "worst_file": "ex_z0001.szz",
+          "worst_relative_l2": 0.0,
+          "max_abs": 0.0
+        },
+        "rotation": {
+          "files": 12,
+          "changed_samples": 0,
+          "nonzero_files": 12,
+          "relative_l2": {
+            "moment": 0.0,
+            "force": 0.0
+          },
+          "worst_file": "ex_z0001.ot",
+          "worst_relative_l2": 0.0,
+          "max_abs": 0.0
+        }
+      }
+    }
+  }
+}

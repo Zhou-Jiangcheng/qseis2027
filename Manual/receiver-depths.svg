@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="280" viewBox="0 0 1024 280" role="img" aria-labelledby="qseis2027-title qseis2027-desc">
+  <title id="qseis2027-title">QSEIS2027 · Layered half-space</title>
+  <desc id="qseis2027-desc">Schematic of the example. One source at 10 km and receivers at 0, 3, 7, 13, 20, 24 km. Depths exaggerated. Rings are illustrative.</desc>
+  <defs>
+    <clipPath id="qseis2027-frame"><rect width="1024" height="280" rx="19"/></clipPath>
+    <clipPath id="qseis2027-layers"><path d="M289 46H1024V280H289Z"/></clipPath>
+    <linearGradient id="qseis2027-upper" x2="0" y2="1">
+      <stop stop-color="#c7eeec"/>
+      <stop offset="1" stop-color="#84c8ca"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#qseis2027-frame)" fill="#0e334e" font-family="DejaVu Sans, Arial, sans-serif">
+    <rect width="1024" height="280" fill="#f1f8fc"/>
+    <path d="M289 46H1024V280H289Z" fill="url(#qseis2027-upper)" stroke="#228183" stroke-width="2.4"/>
+    <path d="M289 202H1024V280H289Z" fill="#68b6bc" stroke="#499ca5" stroke-width="1.8"/>
+    <path d="M289 257H1024V280H289Z" fill="#347788" stroke="#266979" stroke-width="1.8"/>
+    <g clip-path="url(#qseis2027-layers)" fill="none" stroke="#fff">
+      <circle cx="489" cy="124" r="39" opacity="0.93" stroke-width="3.4"/>
+      <circle cx="489" cy="124" r="70" opacity="0.82" stroke-width="3.1"/>
+      <circle cx="489" cy="124" r="112" opacity="0.7" stroke-width="2.8"/>
+      <circle cx="489" cy="124" r="165" opacity="0.58" stroke-width="2.5"/>
+      <circle cx="489" cy="124" r="229" opacity="0.47" stroke-width="2.2"/>
+      <circle cx="489" cy="124" r="304" opacity="0.35" stroke-width="1.9"/>
+    </g>
+    <polygon points="489,103 494.55,116.35 508.97,117.51 497.99,126.92 501.34,140.99 489,133.45 476.66,140.99 480.01,126.92 469.03,117.51 483.45,116.35" stroke-linejoin="round" fill="#e05432" stroke="#fff" stroke-width="2.3"/>
+    <path d="M840 46L840 233.2" stroke-width="2.3" stroke="#066769"/>
+    <text x="858" y="31" font-size="16" font-weight="bold">Depth (km)</text>
+    <circle cx="840" cy="46" r="6.6" fill="#006f70" stroke="#fff" stroke-width="2.8"/>
+    <text x="859" y="52" font-size="17" paint-order="stroke" stroke="#def5f5" stroke-width="4" stroke-linejoin="round">0</text>
+    <circle cx="840" cy="69.4" r="6.6" fill="#006f70" stroke="#fff" stroke-width="2.8"/>
+    <text x="859" y="75.4" font-size="17" paint-order="stroke" stroke="#def5f5" stroke-width="4" stroke-linejoin="round">3</text>
+    <circle cx="840" cy="100.6" r="6.6" fill="#006f70" stroke="#fff" stroke-width="2.8"/>
+    <text x="859" y="106.6" font-size="17" paint-order="stroke" stroke="#def5f5" stroke-width="4" stroke-linejoin="round">7</text>
+    <circle cx="840" cy="147.39999999999998" r="6.6" fill="#006f70" stroke="#fff" stroke-width="2.8"/>
+    <text x="859" y="153.4" font-size="17" paint-order="stroke" stroke="#def5f5" stroke-width="4" stroke-linejoin="round">13</text>
+    <circle cx="840" cy="202" r="6.6" fill="#006f70" stroke="#fff" stroke-width="2.8"/>
+    <text x="859" y="208" font-size="17" paint-order="stroke" stroke="#def5f5" stroke-width="4" stroke-linejoin="round">20</text>
+    <circle cx="840" cy="233.2" r="6.6" fill="#006f70" stroke="#fff" stroke-width="2.8"/>
+    <text x="859" y="239.2" font-size="17" paint-order="stroke" stroke="#def5f5" stroke-width="4" stroke-linejoin="round">24</text>
+    <rect width="289" height="280" fill="#0d2d45"/>
+    <text x="30" y="68" font-weight="bold" font-size="37" fill="#fff">QSEIS<tspan fill="#72dbd2">2027</tspan></text>
+    <text x="32" y="103" fill="#c5deea" font-size="15" font-weight="bold" letter-spacing="1.4">LAYERED HALF-SPACE</text>
+    <path d="M32 134H254" stroke="#38617a"/>
+    <polygon points="44,165 47.44,173.27 56.36,173.98 49.56,179.81 51.64,188.52 44,183.85 36.36,188.52 38.44,179.81 31.64,173.98 40.56,173.27" fill="#ff8358"/>
+    <circle cx="44" cy="222" r="7" fill="#72dbd2" stroke="#fff" stroke-width="2"/>
+    <g font-size="17" fill="#fff">
+      <text x="69" y="184">Source at 10 km</text>
+      <text x="69" y="228">6 receiver depths</text>
+    </g>
+  </g>
+</svg>
