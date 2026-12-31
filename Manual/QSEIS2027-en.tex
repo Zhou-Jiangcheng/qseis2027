@@ -470,7 +470,7 @@ For vertical normal stress, (7) defines $Z$ and (23) restores state row 2. Equat
 \normalbody\fontsize{10.7}{15.4}\selectfont
 Start in the standalone QSEIS2027 repository root. In a pygrnwang source distribution both the sources and example are in \inlinecode{fortran\_\allowbreak{}src\_\allowbreak{}codes/qseis2027\_\allowbreak{}src}. Substitute this directory for both \inlinecode{SourceCode} and \inlinecode{InputFile}. No Python runtime is needed.\par
 \subt{Build and launch}
-On Linux use gfortran and GNU Make. On Windows use the prebuilt program or first run \inlinecode{make -C SourceCode} with gfortran and GNU Make available. The program reads the input path from standard input and writes into its working directory. Use a fresh empty directory and keep paths within 160 characters.\par
+On Linux and Windows, install GNU Fortran and GNU Make, then run \inlinecode{make -C SourceCode} from the repository root. The program reads the input path from standard input and writes into its working directory. Use a fresh empty directory and keep paths within 160 characters.\par
 \begin{Verbatim}[fontsize=\footnotesize,baselinestretch=0.99,frame=leftline,framesep=5pt,rulecolor=\color{teal},xleftmargin=7pt,breaklines=true]
 make -C SourceCode
 mkdir run_depths && cd run_depths &&
@@ -627,5 +627,5 @@ After synthesis, displacement, velocity and acceleration use m, m/s and m/s$^2$.
 {\rightskip=0pt plus 1em {\bfseries Propagation.} \inlinecode{qsqmodel.f} and \inlinecode{qswaveno.f} form complex moduli and vertical wavenumbers. \inlinecode{qsve2am.f}, \inlinecode{qsam2ve.f}, \inlinecode{qsmatrix0.f} and \inlinecode{qshksh.f} implement the basis changes and steps. \inlinecode{qssource.f} builds jumps. The multiple and single receiver entries are \inlinecode{qsmulti.f} and \inlinecode{qskern.f}.\par}
 {\bfseries Integration and synthesis.} \inlinecode{qswvint.f}, \inlinecode{qsbsj.f} and \inlinecode{taper.f} integrate in space. \inlinecode{qsmultis.f} combines sources. \inlinecode{qswavelet.f} and \inlinecode{qsfftinv.f} recover time series. \inlinecode{create\_\allowbreak{}qseis2027\_\allowbreak{}bulk.py} and \inlinecode{create\_\allowbreak{}qseis2027.py} build libraries. \inlinecode{read\_\allowbreak{}qseis2027.py}, \inlinecode{\_\allowbreak{}qseis.py} and \inlinecode{geo.py} implement reading, timing and rotations.\par
 \subt{Method and version scope}
-For the underlying stabilization see Wang, R. (1999). A simple orthonormalization method for stable and efficient computation of Green’s functions. Bulletin of the Seismological Society of America, 89(3), 733–741. DOI 10.1785/BSSA0890030733. The reverse sweep, batching and file conventions here describe the synchronized QSEIS2027 implementation.\par
+For the underlying stabilization see Wang, R. (1999). A simple orthonormalization method for stable and efficient computation of Green’s functions. Bulletin of the Seismological Society of America, 89(3), 733–741. DOI 10.1785/BSSA0890030733.\par
 \end{document}

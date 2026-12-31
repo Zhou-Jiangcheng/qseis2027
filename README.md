@@ -5,17 +5,18 @@
 <p align="center">
   <a href="SourceCode/Makefile"><img src="https://img.shields.io/badge/Fortran-gfortran-164960" alt="GNU Fortran"></a>
   <a href="InputFile/qseis_multi.inp"><img src="https://img.shields.io/badge/receivers-multiple_depths-087d7a" alt="Multiple receiver depths"></a>
-  <img src="https://img.shields.io/badge/waveforms-float32-335c89" alt="float32 waveforms">
+  <a href="https://zhou-jiangcheng.github.io/pygrnwang/backends/qseis2027.html"><img src="https://img.shields.io/badge/waveforms-float32-335c89" alt="float32 waveforms"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPLv3-654783" alt="GNU GPL v3"></a>
 </p>
 
-<h2 align="center">QSEIS2027 &mdash; Green’s functions and synthetic seismograms<br>for a layered elastic half-space</h2>
+<h2 align="center">QSEIS2027 &mdash; Green’s functions and synthetic seismograms<br />for a layered elastic half-space</h2>
 
 <p align="center">
-  <a href="Manual/QSEIS2027-zh.pdf"><strong>中文手册</strong></a> &nbsp;|&nbsp;
-  <a href="Manual/QSEIS2027-en.pdf"><strong>English manual</strong></a> &nbsp;|&nbsp;
-  <a href="Manual/QSEIS2027-en.md">Derivation and code guide</a> &nbsp;|&nbsp;
-  <a href="README.zh-CN.md">简体中文</a>
+  <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a><br />
+  <a href="https://zhou-jiangcheng.github.io/pygrnwang/backends/qseis2027.html">Online manual</a> ·
+  <a href="Manual/QSEIS2027-en.pdf">English PDF</a> ·
+  <a href="Manual/QSEIS2027-zh.pdf">中文 PDF</a> ·
+  <a href="Manual/QSEIS2027-en.md">Derivation and code guide</a>
 </p>
 
 How does a source at 10 km affect ground motion at the surface and stress on a buried fault? The [example](InputFile/qseis_multi.inp) computes both responses at six depths and three horizontal distances in a single run.
@@ -177,7 +178,7 @@ The [historical benchmarks](Manual/benchmarks.md) compare six cases with [single
 
 ## Contact
 
-For QSEIS2027, contact [Zhou Jiangcheng](mailto:zhou-jiangcheng@outlook.com). For Python library issues, use [pygrnwang Issues](https://github.com/Zhou-Jiangcheng/pygrnwang/issues). Include the input file, compiler version and the output component you checked.
+Report QSEIS2027 problems on [GitHub Issues](https://github.com/Zhou-Jiangcheng/qseis2027/issues) or contact [Zhou Jiangcheng](mailto:zhou-jiangcheng@outlook.com). For Python library issues, use [pygrnwang Issues](https://github.com/Zhou-Jiangcheng/pygrnwang/issues). Include the input file, compiler version and the output component you checked.
 
 ## Citation and license
 

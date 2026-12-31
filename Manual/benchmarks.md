@@ -2,7 +2,7 @@
 
 These measurements describe the historical solver before dynamic sampling and nine-digit float32 output. They remain a record of that version. For current comparisons use the appropriate numeric precision for each file.
 
-The reference is the original single-depth QSEIS2025 source at commit `3f0a27ce05c18687d26c9fe89940681111d8fbb6` of Zhou-Jiangcheng/QSEIS_2006_STRESS. The test used the committed Git blobs, verified individually before compilation. It did not use the modified 2025 working tree.
+The reference is the [original single-depth QSEIS2025 source](https://github.com/Zhou-Jiangcheng/QSEIS_2006_STRESS/tree/3f0a27ce05c18687d26c9fe89940681111d8fbb6/SourceCode) at commit `3f0a27c`.
 
 The six cases compare **2367 waveform files** per pass. Each run checked filenames, trace counts, time grids, finiteness and repeatability. A separate scalar-depth regression within each case used the first nonzero depth. For all six cases the 2027 scalar run reproduced every 2025 numeric sample in both output formats. The two standard executables used identical flags on the same machine.
 
@@ -63,9 +63,9 @@ The largest relative error for a nonzero reference file was 6.857e-4 for `full /
 - The normal binaries use E12.4 waveform output. A diagnostic pair changed only the two amplitude formats in `qsfftinv.f` from `E12.4` to `1X,ES26.17E3` for a separate pass. The time column was unchanged. Diagnostic timing is not used above.
 - The supplied [multi-depth example](../InputFile/qseis_multi.inp) was also run with independent Windows and Linux builds. Both produced the same numeric samples in all 558 waveform files and a layered model file.
 
-## Reproduce
+## Run the comparison with the current solver
 
-Build the earlier checkout and this repository with the same compiler. Run these commands from the QSEIS2027 root with Python 3 and NumPy. Use an empty path for the reference checkout. The local reference here used Git blobs from the same revision.
+Run the following commands from the QSEIS2027 root with Python 3 and NumPy. Use the same compiler for both programs and a new directory for the reference source. This compares the current QSEIS2027 build with the original single-depth solver. Changes to sampling and output precision affect the differences and timings.
 
 ```sh
 git clone https://github.com/Zhou-Jiangcheng/QSEIS_2006_STRESS.git ../reference-qseis
@@ -75,7 +75,7 @@ make -C SourceCode
 python3 benchmark_depths.py ../reference-qseis/SourceCode/qseis2025.bin SourceCode/qseis2027.bin --repeat 3
 ```
 
-For the diagnostic pass, apply the two amplitude format changes above to disposable source copies, rebuild both, then repeat the comparison with `--repeat 1`. Select one case with `--case stress`.
+To run only the ten-depth stress test, add `--case stress`. The diagnostic format changes described above apply to the historical E12.4 writers. The current solver rounds waveforms to `float32` before formatting, so printing more digits cannot recover the internal double-precision samples.
 
 [Production runs](benchmark-results.json) · [High-precision comparison](precision-results.json) · [Benchmark script](../benchmark_depths.py)
 
@@ -85,4 +85,4 @@ For the diagnostic pass, apply the two amplitude format changes above to disposa
 
 十深度应力算例中，MULTI 一次求解全部深度，耗时由 19.624 s 降至 5.500 s，加速 3.57 倍。GROUPED 保留逐深度计算的分层截断和波数间隔，共求解七次，加速 1.37 倍。前者适合已检查公共网格收敛的计算，后者适合复核旧库。
 
-误差表采用额外一轮高精度写出的结果，按物理量和震源类型分别计算相对 L2 误差，以 2025 结果为分母。表内数值是比例。单位矩源和单位力源分开统计。四位有效数字的标准输出可能掩盖小差异，所以只用标准输出评估速度。独立的 Windows 与 Linux 程序运行六深度示例，558 个波形文件逐值一致。
+误差表采用额外一轮高精度写出的结果，按物理量和震源类型分别计算相对 L2 误差，以 2025 结果为分母。表内数值是比例。单位矩源和单位力源分开统计。历史版本的四位有效数字输出可能掩盖小差异，所以只用标准输出评估速度。以上命令比较当前版本与单深度基准，结果会受采样方式和输出精度的影响。独立的 Windows 与 Linux 程序运行六深度示例，558 个波形文件逐值一致。

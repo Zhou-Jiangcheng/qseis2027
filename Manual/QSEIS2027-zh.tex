@@ -473,7 +473,7 @@ Q=\begin{bmatrix}\sin\alpha&\cos\alpha&0\\\cos\alpha&-\sin\alpha&0\\0&0&-1\end{b
 \normalbody\fontsize{11.1}{16.5}\selectfont
 以下命令从独立 QSEIS2027 仓库根目录开始。若使用 pygrnwang 源码包，源码和示例都位于 \inlinecode{fortran\_\allowbreak{}src\_\allowbreak{}codes/qseis2027\_\allowbreak{}src}，将命令中的 \inlinecode{SourceCode} 与 \inlinecode{InputFile} 都替换为这个目录。运行无需 Python。\par
 \subt{编译与启动}
-Linux 使用 gfortran 和 GNU Make。Windows 可直接运行已编译的程序，或先在带有 gfortran 和 GNU Make 的环境执行 \inlinecode{make -C SourceCode}。程序从标准输入读取输入文件路径，结果写入当前工作目录。请使用新的空目录，路径不要超过 160 个字符。\par
+在 Linux 或 Windows 上安装 GNU Fortran 和 GNU Make，然后在仓库根目录执行 \inlinecode{make -C SourceCode}。程序从标准输入读取输入文件路径，结果写入当前工作目录。请使用新的空目录，路径不要超过 160 个字符。\par
 \begin{Verbatim}[fontsize=\footnotesize,baselinestretch=0.99,frame=leftline,framesep=5pt,rulecolor=\color{teal},xleftmargin=7pt,breaklines=true]
 make -C SourceCode
 mkdir run_depths && cd run_depths &&
@@ -630,5 +630,5 @@ $m=0$ 时横向输出被屏蔽。上述轴上分支没有另乘 $d^{-2p_d}$。�
 {\bfseries 传播。} \inlinecode{qsqmodel.f}、\inlinecode{qswaveno.f} 形成复模量和垂直波数。\inlinecode{qsve2am.f}、\inlinecode{qsam2ve.f}、\inlinecode{qsmatrix0.f} 和 \inlinecode{qshksh.f} 实现换基和推进。\inlinecode{qssource.f} 产生跳量。多深度入口 \inlinecode{qsmulti.f} 与单深度入口 \inlinecode{qskern.f} 分别调用相应算法。\par
 {\bfseries 积分与合成。} \inlinecode{qswvint.f}、\inlinecode{qsbsj.f}、\inlinecode{taper.f} 执行空间积分，\inlinecode{qsmultis.f} 组合震源，\inlinecode{qswavelet.f} 和 \inlinecode{qsfftinv.f} 恢复时间序列。\inlinecode{create\_\allowbreak{}qseis2027\_\allowbreak{}bulk.py} 与 \inlinecode{create\_\allowbreak{}qseis2027.py} 建库。\inlinecode{read\_\allowbreak{}qseis2027.py}、\inlinecode{\_\allowbreak{}qseis.py} 和 \inlinecode{geo.py} 负责读取、时间轴和旋转。\par
 \subt{方法出处与版本范围}
-稳定传播方法背景见 Wang, R. (1999). A simple orthonormalization method for stable and efficient computation of Green’s functions. Bulletin of the Seismological Society of America, 89(3), 733–741. DOI 10.1785/BSSA0890030733。多深度反向恢复、批量调度与文件约定以本次同步的 QSEIS2027 源码为准。\par
+稳定传播方法背景见 Wang, R. (1999). A simple orthonormalization method for stable and efficient computation of Green’s functions. Bulletin of the Seismological Society of America, 89(3), 733–741. DOI 10.1785/BSSA0890030733。\par
 \end{document}

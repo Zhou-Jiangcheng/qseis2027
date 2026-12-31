@@ -5,17 +5,18 @@
 <p align="center">
   <a href="SourceCode/Makefile"><img src="https://img.shields.io/badge/Fortran-gfortran-164960" alt="GNU Fortran"></a>
   <a href="InputFile/qseis_multi.inp"><img src="https://img.shields.io/badge/receivers-multiple_depths-087d7a" alt="Multiple receiver depths"></a>
-  <img src="https://img.shields.io/badge/waveforms-float32-335c89" alt="float32 waveforms">
+  <a href="https://zhou-jiangcheng.github.io/pygrnwang/zh/qseis2027.html"><img src="https://img.shields.io/badge/waveforms-float32-335c89" alt="float32 waveforms"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPLv3-654783" alt="GNU GPL v3"></a>
 </p>
 
 <h2 align="center">QSEIS2027 &mdash; 分层弹性半空间中的格林函数与合成地震图</h2>
 
 <p align="center">
-  <a href="Manual/QSEIS2027-zh.pdf"><strong>中文手册</strong></a> &nbsp;|&nbsp;
-  <a href="Manual/QSEIS2027-en.pdf"><strong>English manual</strong></a> &nbsp;|&nbsp;
-  <a href="Manual/QSEIS2027-zh.md">公式推导与源码导读</a> &nbsp;|&nbsp;
-  <a href="README.md">English README</a>
+  <a href="README.md">English</a> · <strong>简体中文</strong><br />
+  <a href="https://zhou-jiangcheng.github.io/pygrnwang/zh/qseis2027.html">在线手册</a> ·
+  <a href="Manual/QSEIS2027-en.pdf">English PDF</a> ·
+  <a href="Manual/QSEIS2027-zh.pdf">中文 PDF</a> ·
+  <a href="Manual/QSEIS2027-zh.md">公式推导与源码导读</a>
 </p>
 
 10 km 深处的震源会在地表引起怎样的运动，又会在地下断层上产生多大的应力？[随附示例](InputFile/qseis_multi.inp)一次计算 6 个接收深度、3 个水平距离处的响应，可直接比较地表与震源上下两侧的波形。
@@ -169,7 +170,7 @@ GROUPED 2
 <details>
 <summary><strong>运行验证脚本与查阅历史测试</strong></summary>
 
-在仓库根目录用 Python 3 运行 `python test_sampling.py SourceCode/qseis2027.bin`，Windows 下改用 `SourceCode/qseis2027.exe`。[测试脚本](test_sampling.py)只依赖标准库，覆盖最多 16385 个采样点、波形回放和索引溢出。
+在仓库根目录用 Python 3 运行 `python test_sampling.py SourceCode/qseis2027.bin`，Windows 下改用 `SourceCode/qseis2027.exe`。[测试脚本](test_sampling.py)只依赖标准库，检查 16,385 点长记录、波形回放和索引溢出。
 
 [历史性能测试](Manual/benchmarks.md)对比了六组算例与[原单深度 QSEIS2025](https://github.com/Zhou-Jiangcheng/QSEIS_2006_STRESS/tree/3f0a27ce05c18687d26c9fe89940681111d8fbb6/SourceCode)。这些结果测于动态采样和输出精度更新之前。有关 [pygrnwang](https://github.com/Zhou-Jiangcheng/pygrnwang) 的建库与读取方法，请参阅[手册](Manual/QSEIS2027-zh.md)第 15–16 节。
 
@@ -177,7 +178,7 @@ GROUPED 2
 
 ## 联系方式
 
-有关 QSEIS2027 的问题，请联系 [Zhou Jiangcheng](mailto:zhou-jiangcheng@outlook.com)。Python 建库或读取问题请提交至 [pygrnwang Issues](https://github.com/Zhou-Jiangcheng/pygrnwang/issues)，并附上输入文件、编译器版本及核对的分量。
+有关 QSEIS2027 的问题，请提交至 [GitHub Issues](https://github.com/Zhou-Jiangcheng/qseis2027/issues) 或联系 [Zhou Jiangcheng](mailto:zhou-jiangcheng@outlook.com)。Python 建库或读取问题请提交至 [pygrnwang Issues](https://github.com/Zhou-Jiangcheng/pygrnwang/issues)，并附上输入文件、编译器版本及核对的分量。
 
 ## 引用与许可
 
