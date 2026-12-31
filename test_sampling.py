@@ -1,11 +1,11 @@
-"""Exercise QSEIS2027 time grids and compare optional previous solver builds.
+"""Exercise QSEIS2027 time grids, axial limits and optional previous builds.
 
 Run python test_sampling.py SourceCode/qseis2027.bin --old old.bin --wide wide.bin
 where old is the unmodified release build at 9fdd516 and wide
 is the same build with only nfmax changed from 4096 to 16384. No dependencies.
 """
 import argparse
-from math import isfinite
+from math import dist, hypot, isfinite
 import re
 from struct import pack, unpack
 from pathlib import Path
@@ -13,8 +13,9 @@ import subprocess
 import tempfile
 
 
-def deck(nt, *, replay=False, force=False, start=0, library=False):
-    # Homogeneous half-space, two depths, two ranges and a fixed slowness band.
+def deck(nt, *, replay=False, force=False, start=0, library=False,
+         receivers="MULTI 2\n1 3", ranges="5 7", order=0, site=False):
+    # Homogeneous half-space and a fixed slowness band.
     # A unit isotropic moment or vertical force must reproduce the chosen basis.
     selection = "1 1 1 1 0 0"
     mechanism = "1 1 1 1 0 0 0 'iso'"
@@ -27,15 +28,20 @@ def deck(nt, *, replay=False, force=False, start=0, library=False):
         selection = "1 1 1 1 1 1" if force else "1 1 1 1 0 0"
         mechanism = "0"
     flags = "1 1 1 1 1" if nt < 200 else "0 1 0 0 0"
+    material = "5.80 3.46 2.60 927.34 599.99"
+    model = f"1\n1 0.0 {material}\n0"
+    if site:
+        # The path filter needs a main-model node below the matching plane.
+        model = (f"2\n1 0.0 {material}\n2 60 {material}\n"
+                 f"2\n1 0.0 {material}\n2 10 {material}")
     return f"""10
-MULTI 2
-1 3
+{receivers}
 0 1
-2
-5 7
+{len(ranges.split())}
+{ranges}
 {start} {2 * (nt - 1)} {nt}
 1 0
-0
+{order}
 1e-6 0.05
 0.01 0.02 0.30 0.40
 4
@@ -57,9 +63,7 @@ MULTI 2
 30
 0
 0 0 0
-1
-1 0.0 5.80 3.46 2.60 927.34 599.99
-0
+{model}
 """
 
 
@@ -153,6 +157,54 @@ def check_binary(exe, nt, mode, force=False):
         print(mode, nt, len(names) - 2, "binary files matched exactly", flush=True)
 
 
+def check_axis(exe):
+    """Check the vertical ray and the horizontal strain and stress limits."""
+    nt = 127
+    with tempfile.TemporaryDirectory(prefix="qseis-axis-") as tmp:
+        folder = Path(tmp)
+        execute(exe, folder, deck(nt, library=True, receivers="10", ranges="0"),
+                b"Receiver coincides with source", options=("--binary",))
+        execute(exe, folder, deck(nt, library=True, receivers="1", ranges="0"),
+                options=("--binary",))
+        signal = unpack(f"={nt}f", (folder / "grn_srt.bin").read_bytes()[:4 * nt])
+        if not all(map(isfinite, signal)) or not any(signal):
+            raise ValueError("Invalid single axial trace")
+        # A separate site's matching plane can coincide with the source.
+        for order in (0, 1):
+            run = folder / f"site-{order}"
+            run.mkdir()
+            text = deck(nt, library=True, receivers="1", ranges="0", order=order, site=True)
+            execute(exe, run, text, b"use ndtrans=0" if order else None, options=("--binary",))
+            if order == 0:
+                stress = unpack(f"={2 * nt}f", (run / "grn_srt.bin").read_bytes())
+                if not all(map(isfinite, stress)):
+                    raise ValueError("Nonfinite direct integral at the matching plane")
+        for order in (0, 1, 2):
+            # The 1 mm offset shares the axis trace's integration grid.
+            run = folder / str(order)
+            run.mkdir()
+            text = deck(nt, library=True, ranges="0 0.000001", order=order)
+            execute(exe, run, text, options=("--binary",))
+            for depth in ("0001", "0002"):
+                for comp in ("err", "ett", "ert", "srr", "stt", "srt"):
+                    sources = ("ss", "ds") if comp.endswith("rt") else ("ex", "ss", "ds", "cl")
+                    width = nt * len(sources)
+                    file = run / f"grn_z{depth}_{comp}.bin"
+                    data = unpack(f"={2 * width}f", file.read_bytes())
+                    for i, source in enumerate(sources):
+                        j = nt * i
+                        axis = data[j:j + nt]
+                        near = data[width + j:width + j + nt]
+                        if source == "ds":  # m=1 vanishes on the axis.
+                            valid = not any(axis)
+                        else:
+                            scale = hypot(*near)
+                            valid = 0 < scale and dist(axis, near) <= 1e-5 * scale
+                        if not valid or not all(map(isfinite, axis + near)):
+                            raise ValueError(f"Axial limit failed for {order=} {file.name} {source}")
+    print("Single axial ray and difference orders 0, 1, 2 validated", flush=True)
+
+
 def compare_legacy(actual, baseline):
     """Check the previous E12.4 rounding envelope, excluding signed zero."""
     if actual.keys() != baseline.keys():
@@ -185,6 +237,7 @@ def main():
             execute(args.old.resolve(strict=True), Path(tmp), deck(8193), b"time sampling no")
         execute(exe, Path(tmp), deck(127), b"Use --text", options=("--binary",))
         execute(exe, Path(tmp), deck(127), b"Usage:", options=("--unknown",))
+    check_axis(exe)
     check_binary(exe, 127, "single")
     check_binary(exe, 127, "MULTI", force=True)
     check_binary(exe, 8193, "GROUPED")

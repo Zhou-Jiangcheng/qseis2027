@@ -142,6 +142,19 @@ GROUPED 2
 14.983519 44.950557
 ```
 
+### Zero epicentral distance
+
+A single trace at $r=0$ is valid when the source and receiver are at different depths. Let $d=|z_r-z_s|$ in metres in the computational model, using flattened depths when applicable. For wavenumber $k$ and difference order $p_d$ (`ndtrans`), the axial weight and Bessel limit are
+
+$$
+g(0)=\begin{cases}1 & p_d=0,\\ d^{-2p_d} & p_d>0,\ d>0,\end{cases}
+\qquad \lim_{r\to0}\frac{J_1(kr)}{r}=\frac{k}{2}.
+$$
+
+With a separate receiver model, use its base depth for $z_r$. If that base lies at source depth, set `ndtrans=0` for a profile containing zero range.
+
+The horizontal strain kernels include $g(0)$ once. The volumetric strain in the normal stresses already contains this factor. See [Section 18, Eq. (47)](Manual/QSEIS2027-en.md) for each azimuthal order. To check continuity, include a small positive distance in the same run and keep $p_d$ fixed. Check integration accuracy separately by refining the wavenumber grid and comparing with direct integration ($p_d=0$).
+
 ### Request stress only
 
 Keep the six basis switches and the names `ex ss ds cl fz fh`. Change the **five** switches immediately after the names from `1 1 1 1 1` to `0 0 0 1 0`. Keep the wavelet record `5 2`. The example now writes **180 stress files** plus the model file.
