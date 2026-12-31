@@ -14,9 +14,10 @@
 <p align="center">
   <a href="README.md">English</a> · <strong>简体中文</strong><br />
   <a href="https://zhou-jiangcheng.github.io/pygrnwang/zh/qseis2027.html">在线手册</a> ·
+  <a href="https://zhou-jiangcheng.github.io/pygrnwang/zh/qseis2027-derivation.html">数学推导</a> ·
   <a href="Manual/QSEIS2027-en.pdf">English PDF</a> ·
   <a href="Manual/QSEIS2027-zh.pdf">中文 PDF</a> ·
-  <a href="Manual/QSEIS2027-zh.md">公式推导与源码导读</a>
+  <a href="Manual/QSEIS2027-zh.md">源码导读（Markdown）</a>
 </p>
 
 10 km 深处的震源会在地表引起怎样的运动，又会在地下断层上产生多大的应力？[随附示例](InputFile/qseis_multi.inp)一次计算 6 个接收深度、3 个水平距离处的响应，可直接比较地表与震源上下两侧的波形。

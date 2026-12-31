@@ -14,9 +14,10 @@
 <p align="center">
   <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a><br />
   <a href="https://zhou-jiangcheng.github.io/pygrnwang/backends/qseis2027.html">Online manual</a> ·
+  <a href="https://zhou-jiangcheng.github.io/pygrnwang/backends/qseis2027-derivation.html">Mathematical derivation</a> ·
   <a href="Manual/QSEIS2027-en.pdf">English PDF</a> ·
   <a href="Manual/QSEIS2027-zh.pdf">中文 PDF</a> ·
-  <a href="Manual/QSEIS2027-en.md">Derivation and code guide</a>
+  <a href="Manual/QSEIS2027-en.md">Code guide (Markdown)</a>
 </p>
 
 How does a source at 10 km affect ground motion at the surface and stress on a buried fault? The [example](InputFile/qseis_multi.inp) computes both responses at six depths and three horizontal distances in a single run.
