@@ -28,6 +28,7 @@ How does a source at 10 km affect ground motion at the surface and stress on a b
 - **Moment tensors and point forces.** Compute the six elementary sources or synthesize a specified mechanism. Request ground motion, volumetric strain, strain, stress and rotation.
 - **Two waveform formats.** Inspect a time series in a text table or write a binary Green’s function library. Propagation and transforms use double precision. Waveform samples use `float32`.
 - **Flexible time sampling.** Spectra and FFT work arrays grow with the requested record length. The [sampling test](test_sampling.py) includes a 16,385-sample record.
+- **Finite sources.** Apply a fixed horizontal disk or Gaussian window, or integrate dipping rectangles with patch-specific moments and rupture times. See [Section 12C](Manual/QSEIS2027-en.md#12c--finite-sources) and the [two-patch example](InputFile/qseis_fault.inp).
 
 ## Quick install
 
