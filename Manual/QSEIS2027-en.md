@@ -688,7 +688,7 @@ For a disk library, replace the radius ratio argument in Section 15 with `source
 
 ## 13  Running standalone Fortran
 
-Start in the standalone QSEIS2027 repository root. In a pygrnwang source distribution both the sources and example are in `fortran_src_codes/qseis2027_src`. Substitute this directory for both `SourceCode` and `InputFile`. No Python runtime is needed.
+Start in the standalone QSEIS2027 repository root. In a pygrnwz source distribution both the sources and example are in `fortran_src_codes/qseis2027_src`. Substitute this directory for both `SourceCode` and `InputFile`. No Python runtime is needed.
 
 ### Build and launch
 
@@ -757,20 +757,20 @@ Supply the following records after receiver distances. Copy `qseis_multi.inp` an
 
 ## 15  Building and reading a Python library
 
-Run this example from a pygrnwang checkout with its QSEIS2027 interface installed. Use a fresh output directory. The six-column Earth model is in that checkout. Each distance group runs once for all six depths.
+Run this example from a pygrnwz checkout with its QSEIS2027 interface installed. Use a fresh output directory. The six-column Earth model is in that checkout. Each distance group runs once for all six depths.
 
 ```python
 from pathlib import Path
 import numpy as np
-from pygrnwang.create_qseis2027_bulk import (
+from pygrnwz.create_qseis2027_bulk import (
     pre_process_qseis2027, create_grnlib_qseis2027_sequential,
     check_grnlib_qseis2027,
 )
-from pygrnwang.read_qseis2027 import seek_qseis2027
+from pygrnwz.read_qseis2027 import seek_qseis2027
 
 if __name__ == "__main__":
     root = Path.cwd()
-    model = root / "docs/_static/comparisons/2026-09-15/model-ak135fc.nd"
+    model = root / "docs/_static/models/model-ak135fc.nd"
     out = root / "examples/output/qseis2027_depth_demo"
     assert model.is_file() and not out.exists()
     lib = str(out)

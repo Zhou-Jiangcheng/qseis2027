@@ -5,7 +5,7 @@
 <p align="center">
   <a href="SourceCode/Makefile"><img src="https://img.shields.io/badge/Fortran-gfortran-164960" alt="GNU Fortran"></a>
   <a href="InputFile/qseis_multi.inp"><img src="https://img.shields.io/badge/receivers-multiple_depths-087d7a" alt="Multiple receiver depths"></a>
-  <a href="https://zhou-jiangcheng.github.io/pygrnwang/backends/qseis2027.html"><img src="https://img.shields.io/badge/waveforms-float32-335c89" alt="float32 waveforms"></a>
+  <a href="https://zhou-jiangcheng.github.io/pygrnwz/backends/qseis2027.html"><img src="https://img.shields.io/badge/waveforms-float32-335c89" alt="float32 waveforms"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPLv3-654783" alt="GNU GPL v3"></a>
 </p>
 
@@ -13,8 +13,8 @@
 
 <p align="center">
   <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a><br />
-  <a href="https://zhou-jiangcheng.github.io/pygrnwang/backends/qseis2027.html">Online manual</a> ·
-  <a href="https://zhou-jiangcheng.github.io/pygrnwang/backends/qseis2027-derivation.html">Mathematical derivation</a> ·
+  <a href="https://zhou-jiangcheng.github.io/pygrnwz/backends/qseis2027.html">Online manual</a> ·
+  <a href="https://zhou-jiangcheng.github.io/pygrnwz/backends/qseis2027-derivation.html">Mathematical derivation</a> ·
   <a href="Manual/QSEIS2027-en.pdf">English PDF</a> ·
   <a href="Manual/QSEIS2027-zh.pdf">中文 PDF</a> ·
   <a href="Manual/QSEIS2027-en.md">Code guide (Markdown)</a>
@@ -78,7 +78,7 @@ mkdir library && (
 In PowerShell, run the solver in a new `library/` directory and append `--binary` after `'..\SourceCode\qseis2027.exe'` in the example. The example writes **114 binary files** across six depths and 19 components. `layered_model.dat` remains a text file.
 
 <details>
-<summary><strong>Read binary waveforms with NumPy and choose pygrnwang options</strong></summary>
+<summary><strong>Read binary waveforms with NumPy and choose pygrnwz options</strong></summary>
 
 For example, `grn_z0002_szz.bin` contains all six enabled sources at 3 km. Values are native-endian `float32` with **no header, time column or record markers**. Time varies fastest, then source, then distance. The six-source example has `3 × 6 × 128` values in this file.
 
@@ -92,7 +92,7 @@ seconds = np.arange(128) * 0.5  # no time reduction in this example
 
 Source order follows the input switches (`ex ss ds cl fz fh`). Count only the active sources that contribute to the component. For example, `.szt` uses `ss ds fh` in the six-source example. Single-depth files omit the depth index, e.g. `grn_szz.bin`. Save the input with the binary files to recover the axes.
 
-[pygrnwang](https://github.com/Zhou-Jiangcheng/pygrnwang) requests the four moment sources and writes the final binary layout directly by default. Each distance group retains `grn_<component>.bin` under its source and receiver depths. Use `convert_pd2bin=False` for text only, or `convert_pd2bin=True, remove_pd=False` to keep both formats.
+[pygrnwz](https://github.com/Zhou-Jiangcheng/pygrnwz) requests the four moment sources and writes the final binary layout directly by default. Each distance group retains `grn_<component>.bin` under its source and receiver depths. Use `convert_pd2bin=False` for text only, or `convert_pd2bin=True, remove_pd=False` to keep both formats.
 
 </details>
 
@@ -186,13 +186,13 @@ Wavelet type 2 is a tapered step. Type 1 is a normalized pulse and gives the cor
 
 From the repository root, run `python test_sampling.py SourceCode/qseis2027.bin` with Python 3. On Windows use `SourceCode/qseis2027.exe`. The [test](test_sampling.py) uses only the standard library and checks sampling through 16,385 points, waveform replay and index overflow.
 
-The [historical benchmarks](Manual/benchmarks.md) compare six cases with [single-depth QSEIS2025](https://github.com/Zhou-Jiangcheng/QSEIS_2006_STRESS/tree/3f0a27ce05c18687d26c9fe89940681111d8fbb6/SourceCode). They predate dynamic sampling and the current output precision. For Python library construction and reading with [pygrnwang](https://github.com/Zhou-Jiangcheng/pygrnwang), see sections 15–16 of the [manual](Manual/QSEIS2027-en.md).
+The [historical benchmarks](Manual/benchmarks.md) compare six cases with [single-depth QSEIS2025](https://github.com/Zhou-Jiangcheng/QSEIS_2006_STRESS/tree/3f0a27ce05c18687d26c9fe89940681111d8fbb6/SourceCode). They predate dynamic sampling and the current output precision. For Python library construction and reading with [pygrnwz](https://github.com/Zhou-Jiangcheng/pygrnwz), see sections 15–16 of the [manual](Manual/QSEIS2027-en.md).
 
 </details>
 
 ## Contact
 
-Report QSEIS2027 problems on [GitHub Issues](https://github.com/Zhou-Jiangcheng/qseis2027/issues) or contact [Zhou Jiangcheng](mailto:zhou-jiangcheng@outlook.com). For Python library issues, use [pygrnwang Issues](https://github.com/Zhou-Jiangcheng/pygrnwang/issues). Include the input file, compiler version and the output component you checked.
+Report QSEIS2027 problems on [GitHub Issues](https://github.com/Zhou-Jiangcheng/qseis2027/issues) or contact [Zhou Jiangcheng](mailto:zhou-jiangcheng@outlook.com). For Python library issues, use [pygrnwz Issues](https://github.com/Zhou-Jiangcheng/pygrnwz/issues). Include the input file, compiler version and the output component you checked.
 
 ## Citation and license
 

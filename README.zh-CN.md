@@ -5,7 +5,7 @@
 <p align="center">
   <a href="SourceCode/Makefile"><img src="https://img.shields.io/badge/Fortran-gfortran-164960" alt="GNU Fortran"></a>
   <a href="InputFile/qseis_multi.inp"><img src="https://img.shields.io/badge/receivers-multiple_depths-087d7a" alt="Multiple receiver depths"></a>
-  <a href="https://zhou-jiangcheng.github.io/pygrnwang/zh/qseis2027.html"><img src="https://img.shields.io/badge/waveforms-float32-335c89" alt="float32 waveforms"></a>
+  <a href="https://zhou-jiangcheng.github.io/pygrnwz/zh/qseis2027.html"><img src="https://img.shields.io/badge/waveforms-float32-335c89" alt="float32 waveforms"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPLv3-654783" alt="GNU GPL v3"></a>
 </p>
 
@@ -13,8 +13,8 @@
 
 <p align="center">
   <a href="README.md">English</a> · <strong>简体中文</strong><br />
-  <a href="https://zhou-jiangcheng.github.io/pygrnwang/zh/qseis2027.html">在线手册</a> ·
-  <a href="https://zhou-jiangcheng.github.io/pygrnwang/zh/qseis2027-derivation.html">数学推导</a> ·
+  <a href="https://zhou-jiangcheng.github.io/pygrnwz/zh/qseis2027.html">在线手册</a> ·
+  <a href="https://zhou-jiangcheng.github.io/pygrnwz/zh/qseis2027-derivation.html">数学推导</a> ·
   <a href="Manual/QSEIS2027-en.pdf">English PDF</a> ·
   <a href="Manual/QSEIS2027-zh.pdf">中文 PDF</a> ·
   <a href="Manual/QSEIS2027-zh.md">源码导读（Markdown）</a>
@@ -78,7 +78,7 @@ mkdir library && (
 在 PowerShell 中，新建 `library/` 目录并进入该目录，再在前面示例的 `'..\SourceCode\qseis2027.exe'` 后加 `--binary`。本例有 6 个深度、19 个分量，共写出 **114 个二进制文件**，模型文件 `layered_model.dat` 仍是文本。
 
 <details>
-<summary><strong>用 NumPy 读取二进制波形与 pygrnwang 建库选项</strong></summary>
+<summary><strong>用 NumPy 读取二进制波形与 pygrnwz 建库选项</strong></summary>
 
 以 `grn_z0002_szz.bin` 为例，它包含 3 km 深度处六个基源的垂向正应力响应。数据采用本机字节序的 `float32`，**无表头、时间列和记录标记**。时间变化最快，其次为基源，最外层为距离。本例该文件有 `3 × 6 × 128` 个数。
 
@@ -92,7 +92,7 @@ seconds = np.arange(128) * 0.5  # 本例没有时间归算
 
 基源顺序为 `ex ss ds cl fz fh`，只计入已启用且对该分量有贡献的基源。例如本例的 `.szt` 仅含 `ss ds fh`。单深度文件省略深度编号，例如 `grn_szz.bin`。请与二进制文件一同保存输入文件，以便恢复各维度的含义。
 
-[pygrnwang](https://github.com/Zhou-Jiangcheng/pygrnwang) 建库时选用四个矩张量基源，默认由 Fortran 直接写出二进制波形。各震源深度、接收深度下的距离分组仍使用 `grn_<component>.bin`。指定 `convert_pd2bin=False` 只保留文本，指定 `convert_pd2bin=True, remove_pd=False` 可同时保留两种格式。
+[pygrnwz](https://github.com/Zhou-Jiangcheng/pygrnwz) 建库时选用四个矩张量基源，默认由 Fortran 直接写出二进制波形。各震源深度、接收深度下的距离分组仍使用 `grn_<component>.bin`。指定 `convert_pd2bin=False` 只保留文本，指定 `convert_pd2bin=True, remove_pd=False` 可同时保留两种格式。
 
 </details>
 
@@ -186,13 +186,13 @@ GROUPED 2
 
 在仓库根目录用 Python 3 运行 `python test_sampling.py SourceCode/qseis2027.bin`，Windows 下改用 `SourceCode/qseis2027.exe`。[测试脚本](test_sampling.py)只依赖标准库，检查 16,385 点长记录、波形回放和索引溢出。
 
-[历史性能测试](Manual/benchmarks.md)对比了六组算例与[原单深度 QSEIS2025](https://github.com/Zhou-Jiangcheng/QSEIS_2006_STRESS/tree/3f0a27ce05c18687d26c9fe89940681111d8fbb6/SourceCode)。这些结果测于动态采样和输出精度更新之前。有关 [pygrnwang](https://github.com/Zhou-Jiangcheng/pygrnwang) 的建库与读取方法，请参阅[手册](Manual/QSEIS2027-zh.md)第 15–16 节。
+[历史性能测试](Manual/benchmarks.md)对比了六组算例与[原单深度 QSEIS2025](https://github.com/Zhou-Jiangcheng/QSEIS_2006_STRESS/tree/3f0a27ce05c18687d26c9fe89940681111d8fbb6/SourceCode)。这些结果测于动态采样和输出精度更新之前。有关 [pygrnwz](https://github.com/Zhou-Jiangcheng/pygrnwz) 的建库与读取方法，请参阅[手册](Manual/QSEIS2027-zh.md)第 15–16 节。
 
 </details>
 
 ## 联系方式
 
-有关 QSEIS2027 的问题，请提交至 [GitHub Issues](https://github.com/Zhou-Jiangcheng/qseis2027/issues) 或联系 [Zhou Jiangcheng](mailto:zhou-jiangcheng@outlook.com)。Python 建库或读取问题请提交至 [pygrnwang Issues](https://github.com/Zhou-Jiangcheng/pygrnwang/issues)，并附上输入文件、编译器版本及核对的分量。
+有关 QSEIS2027 的问题，请提交至 [GitHub Issues](https://github.com/Zhou-Jiangcheng/qseis2027/issues) 或联系 [Zhou Jiangcheng](mailto:zhou-jiangcheng@outlook.com)。Python 建库或读取问题请提交至 [pygrnwz Issues](https://github.com/Zhou-Jiangcheng/pygrnwz/issues)，并附上输入文件、编译器版本及核对的分量。
 
 ## 引用与许可
 

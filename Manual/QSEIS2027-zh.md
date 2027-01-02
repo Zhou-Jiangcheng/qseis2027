@@ -688,7 +688,7 @@ north east depth L W strike dip rake M0 t0 Nx Ny Vr ah bh
 
 ## 13  独立 Fortran 快速运行
 
-以下命令从独立 QSEIS2027 仓库根目录开始。若使用 pygrnwang 源码包，源码和示例都位于 `fortran_src_codes/qseis2027_src`，将命令中的 `SourceCode` 与 `InputFile` 都替换为这个目录。运行无需 Python。
+以下命令从独立 QSEIS2027 仓库根目录开始。若使用 pygrnwz 源码包，源码和示例都位于 `fortran_src_codes/qseis2027_src`，将命令中的 `SourceCode` 与 `InputFile` 都替换为这个目录。运行无需 Python。
 
 ### 编译与启动
 
@@ -757,20 +757,20 @@ GROUPED 2
 
 ## 15  Python 建库与应力读取
 
-在已安装 QSEIS2027 接口的 pygrnwang 源码仓库根目录运行以下脚本。使用新的输出目录。示例采用该仓库中的六列模型。同一震源的两个距离组各调用一次 Fortran，同时处理六个接收深度。
+在已安装 QSEIS2027 接口的 pygrnwz 源码仓库根目录运行以下脚本。使用新的输出目录。示例采用该仓库中的六列模型。同一震源的两个距离组各调用一次 Fortran，同时处理六个接收深度。
 
 ```python
 from pathlib import Path
 import numpy as np
-from pygrnwang.create_qseis2027_bulk import (
+from pygrnwz.create_qseis2027_bulk import (
     pre_process_qseis2027, create_grnlib_qseis2027_sequential,
     check_grnlib_qseis2027,
 )
-from pygrnwang.read_qseis2027 import seek_qseis2027
+from pygrnwz.read_qseis2027 import seek_qseis2027
 
 if __name__ == "__main__":
     root = Path.cwd()
-    model = root / "docs/_static/comparisons/2026-09-15/model-ak135fc.nd"
+    model = root / "docs/_static/models/model-ak135fc.nd"
     out = root / "examples/output/qseis2027_depth_demo"
     assert model.is_file() and not out.exists()
     lib = str(out)

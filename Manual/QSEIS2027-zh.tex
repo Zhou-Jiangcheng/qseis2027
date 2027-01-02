@@ -20,7 +20,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\sffamily\bfseries\small\color{navy}QSEIS2027\quad\color{teal}多接收深度格林函数}
 \fancyhead[R]{\sffamily\small\color{muted}\hyperlink{toc}{目录}\quad / \quad 中文}
-\fancyfoot[L]{\sffamily\footnotesize\color{muted}pygrnwang\quad / \quad 理论推导与使用手册}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}pygrnwz\quad / \quad 理论推导与使用手册}
 \fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{teal!50}\leaders\hrule height\headrulewidth\hfill}}
@@ -471,7 +471,7 @@ Q=\begin{bmatrix}\sin\alpha&\cos\alpha&0\\\cos\alpha&-\sin\alpha&0\\0&0&-1\end{b
 例如竖向正应力。式 (7) 定义 $Z$，式 (23) 在各接收点恢复状态第 2 行。式 (34)–(35) 将其变为 $B_5$。\inlinecode{integrate} 逐波数加到第 11 槽 \inlinecode{szz}。对各矩源逆变换并读取后，按式 (42) 的普通权重叠加。翻转竖轴两次，得到 ENU 中的 $\sigma_{UU}=\sigma_{zz}$。\par
 \sect{13}{独立 Fortran 快速运行}\label{pg13}
 \normalbody\fontsize{11.1}{16.5}\selectfont
-以下命令从独立 QSEIS2027 仓库根目录开始。若使用 pygrnwang 源码包，源码和示例都位于 \inlinecode{fortran\_\allowbreak{}src\_\allowbreak{}codes/qseis2027\_\allowbreak{}src}，将命令中的 \inlinecode{SourceCode} 与 \inlinecode{InputFile} 都替换为这个目录。运行无需 Python。\par
+以下命令从独立 QSEIS2027 仓库根目录开始。若使用 pygrnwz 源码包，源码和示例都位于 \inlinecode{fortran\_\allowbreak{}src\_\allowbreak{}codes/qseis2027\_\allowbreak{}src}，将命令中的 \inlinecode{SourceCode} 与 \inlinecode{InputFile} 都替换为这个目录。运行无需 Python。\par
 \subt{编译与启动}
 安装 GNU Make 和 gfortran，任选下列一组命令。程序从标准输入读取文件路径，长度不超过 160 个字符。请使用新的空目录。\par
 \begin{Verbatim}[fontsize=\footnotesize,baselinestretch=0.99,frame=leftline,framesep=5pt,rulecolor=\color{teal},xleftmargin=7pt,breaklines=true]
@@ -520,19 +520,19 @@ GROUPED 2
 {\bfseries 07　模型。} 展平开关后给三个分辨率和模型行数，再按行写序号、深度、P 速、S 速、密度、$Q_P,Q_S$。最后给接收侧模型行数，0 共用源侧结构，否则继续给相同格式的记录。\par
 \sect{15}{Python 建库与应力读取}\label{pg15}
 \normalbody\fontsize{11.1}{16.5}\selectfont
-在已安装 QSEIS2027 接口的 pygrnwang 源码仓库根目录运行以下脚本。使用新的输出目录。示例采用该仓库中的六列模型。同一震源的两个距离组各调用一次 Fortran，同时处理六个接收深度。\par
+在已安装 QSEIS2027 接口的 pygrnwz 源码仓库根目录运行以下脚本。使用新的输出目录。示例采用该仓库中的六列模型。同一震源的两个距离组各调用一次 Fortran，同时处理六个接收深度。\par
 \begin{Verbatim}[fontsize=\footnotesize,baselinestretch=0.99,frame=leftline,framesep=5pt,rulecolor=\color{teal},xleftmargin=7pt,breaklines=true]
 from pathlib import Path
 import numpy as np
-from pygrnwang.create_qseis2027_bulk import (
+from pygrnwz.create_qseis2027_bulk import (
     pre_process_qseis2027, create_grnlib_qseis2027_sequential,
     check_grnlib_qseis2027,
 )
-from pygrnwang.read_qseis2027 import seek_qseis2027
+from pygrnwz.read_qseis2027 import seek_qseis2027
 
 if __name__ == "__main__":
     root = Path.cwd()
-    model = root / "docs/_static/comparisons/2026-09-15/model-ak135fc.nd"
+    model = root / "docs/_static/models/model-ak135fc.nd"
     out = root / "examples/output/qseis2027_depth_demo"
     assert model.is_file() and not out.exists()
     lib = str(out)

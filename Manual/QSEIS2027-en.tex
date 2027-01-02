@@ -17,7 +17,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\sffamily\bfseries\small\color{navy}QSEIS2027\quad\color{teal}Green functions at multiple depths}
 \fancyhead[R]{\sffamily\small\color{muted}\hyperlink{toc}{Contents}\quad / \quad EN}
-\fancyfoot[L]{\sffamily\footnotesize\color{muted}pygrnwang\quad / \quad Theory and user guide}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}pygrnwz\quad / \quad Theory and user guide}
 \fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{teal!50}\leaders\hrule height\headrulewidth\hfill}}
@@ -468,7 +468,7 @@ For an extra mechanism, \inlinecode{qsmultis} applies (42) one component at a ti
 For vertical normal stress, (7) defines $Z$ and (23) restores state row 2. Equations (34)–(35) turn it into $B_5$. \inlinecode{integrate} adds it to slot 11, \inlinecode{szz}. After inversion and lookup, combine moment bases with the ordinary weights of (42). Two vertical sign reversals give $\sigma_{UU}=\sigma_{zz}$ in ENU.\par
 \sect{13}{Running standalone Fortran}\label{pg13}
 \normalbody\fontsize{10.7}{15.4}\selectfont
-Start in the standalone QSEIS2027 repository root. In a pygrnwang source distribution both the sources and example are in \inlinecode{fortran\_\allowbreak{}src\_\allowbreak{}codes/qseis2027\_\allowbreak{}src}. Substitute this directory for both \inlinecode{SourceCode} and \inlinecode{InputFile}. No Python runtime is needed.\par
+Start in the standalone QSEIS2027 repository root. In a pygrnwz source distribution both the sources and example are in \inlinecode{fortran\_\allowbreak{}src\_\allowbreak{}codes/qseis2027\_\allowbreak{}src}. Substitute this directory for both \inlinecode{SourceCode} and \inlinecode{InputFile}. No Python runtime is needed.\par
 \subt{Build and launch}
 Install GNU Make and gfortran. The solver reads a path of up to 160 characters from standard input. Run either example in a fresh directory.\par
 \begin{Verbatim}[fontsize=\footnotesize,baselinestretch=0.99,frame=leftline,framesep=5pt,rulecolor=\color{teal},xleftmargin=7pt,breaklines=true]
@@ -517,19 +517,19 @@ Supply the following records after receiver distances. Copy \inlinecode{qseis\_\
 {\bfseries 07  Model.} Give the flattening switch, three resolutions and row count. Each row contains index, depth, P speed, S speed, density, $Q_P,Q_S$. End with the receiver model count. Zero reuses the main structure, otherwise provide rows in the same format.\par
 \sect{15}{Building and reading a Python library}\label{pg15}
 \normalbody\fontsize{10.7}{15.4}\selectfont
-Run this example from a pygrnwang checkout with its QSEIS2027 interface installed. Use a fresh output directory. The six-column Earth model is in that checkout. Each distance group runs once for all six depths.\par
+Run this example from a pygrnwz checkout with its QSEIS2027 interface installed. Use a fresh output directory. The six-column Earth model is in that checkout. Each distance group runs once for all six depths.\par
 \begin{Verbatim}[fontsize=\footnotesize,baselinestretch=0.99,frame=leftline,framesep=5pt,rulecolor=\color{teal},xleftmargin=7pt,breaklines=true]
 from pathlib import Path
 import numpy as np
-from pygrnwang.create_qseis2027_bulk import (
+from pygrnwz.create_qseis2027_bulk import (
     pre_process_qseis2027, create_grnlib_qseis2027_sequential,
     check_grnlib_qseis2027,
 )
-from pygrnwang.read_qseis2027 import seek_qseis2027
+from pygrnwz.read_qseis2027 import seek_qseis2027
 
 if __name__ == "__main__":
     root = Path.cwd()
-    model = root / "docs/_static/comparisons/2026-09-15/model-ak135fc.nd"
+    model = root / "docs/_static/models/model-ak135fc.nd"
     out = root / "examples/output/qseis2027_depth_demo"
     assert model.is_file() and not out.exists()
     lib = str(out)
